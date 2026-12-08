@@ -1,506 +1,995 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f1e9">
-<title>MNT Mind & Food Games</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--sage:#788c6c;--dark:#455b40;--pink:#d994a5;--blush:#f8e8eb;--cream:#faf6ef;--ink:#39483a;--shadow:0 14px 35px #53634b20}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:Tajawal,sans-serif;color:var(--ink)}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-#home{max-width:1200px;margin:auto}
-.dashboard{position:relative;width:100%;line-height:0}
-.dashboard img{width:100%;height:auto;display:block}
-.hotspot{position:absolute;border:0;background:transparent;border-radius:22px}
-.hotspot:hover{background:#ffffff22;outline:2px solid #ffffff88}
-.world-balance{left:20%;top:38%;width:19%;height:20%}
-.world-body{left:40%;top:38%;width:19%;height:20%}
-.world-food{left:60%;top:38%;width:19%;height:20%}
-.world-feelings{left:80%;top:38%;width:18%;height:20%}
-.game-cards{left:19%;top:64%;width:19%;height:21%}
-.game-dice{left:39%;top:64%;width:19%;height:21%}
-.game-wheel{left:59%;top:64%;width:19%;height:21%}
-.game-challenge{left:79%;top:64%;width:19%;height:21%}
-.screen{display:none;min-height:100vh;padding:20px;background:radial-gradient(circle at 8% 10%,#e5ebdd 0,transparent 30%),radial-gradient(circle at 90% 90%,#f8e3e8 0,transparent 35%),var(--cream);animation:appear .35s ease}
-.screen.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.wrap{max-width:1100px;margin:auto}
-.back{border:0;background:#fff;color:var(--dark);border-radius:14px;padding:12px 19px;font-weight:700;box-shadow:var(--shadow)}
-.heading{text-align:center;margin:25px 0}
-.heading .emoji{font-size:60px}
-.heading h1{font-size:clamp(27px,5vw,40px);color:var(--dark);margin:8px}
-.heading p{color:#7c8676;line-height:1.8}
-.panel{background:#fffdf9;border:1px solid #eee8df;border-radius:25px;padding:clamp(16px,3vw,30px);box-shadow:var(--shadow);text-align:center;margin:18px 0}
-.primary{border:0;background:var(--dark);color:white;border-radius:15px;padding:13px 23px;font-size:16px;font-weight:700}
-.secondary{border:1px solid #dce5d5;background:#f0f4eb;color:var(--dark);border-radius:14px;padding:11px 18px;font-weight:700}
-.dice{width:175px;height:175px;margin:25px auto;border-radius:35px;background:linear-gradient(145deg,#fff,#e1e9d9);display:grid;place-items:center;font-size:105px;color:var(--dark);box-shadow:inset -8px -8px 18px #81947740,10px 18px 30px #53634b25;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.dice.rolling{transform:rotate(720deg) scale(1.12)}
-.prompt{font-size:21px;line-height:1.9;margin:20px auto;max-width:680px}
-.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px auto;max-width:700px}
-.answer{border:1px solid #e5e9df;background:#f8faf5;color:var(--dark);padding:15px;border-radius:16px;font-size:16px;font-weight:600}
-.answer:hover,.answer.chosen{background:var(--blush);border-color:var(--pink)}
-.feedback{display:none;background:var(--blush);color:#76515d;border-radius:17px;padding:17px;margin:18px auto;line-height:1.9;text-align:right}
-.card-stage{perspective:1100px;max-width:550px;margin:25px auto}
-.flip-card{height:310px;position:relative;transform-style:preserve-3d;transition:transform .8s;cursor:pointer}
-.flip-card.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;box-shadow:var(--shadow);text-align:center}
-.front{background:linear-gradient(140deg,#e4ecdc,#f8e5e9);color:var(--dark)}
-.backface{background:#fffdf9;transform:rotateY(180deg);border:2px solid #e5eadf}
-.face .symbol{font-size:70px}
-.face h2{font-size:25px}
-.face p{font-size:19px;line-height:1.9}
-.wheel{width:min(290px,75vw);height:min(290px,75vw);margin:25px auto;border-radius:50%;border:10px solid white;background:conic-gradient(#e4ecdc 0 60deg,#f5dfe5 60deg 120deg,#f4ead8 120deg 180deg,#e4ecdc 180deg 240deg,#f5dfe5 240deg 300deg,#f4ead8 300deg);display:grid;place-items:center;font-size:70px;box-shadow:var(--shadow);transition:transform 2.8s cubic-bezier(.12,.7,.12,1)}
-.brand-footer{text-align:center;color:#87917f;padding:28px;line-height:1.8}
-.brand-footer strong{color:var(--dark);display:block;font-size:17px}
-.plate-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:start}
-.plate-board{background:#fffdf9;border:1px solid #eee8df;border-radius:24px;padding:18px;box-shadow:var(--shadow)}
-.scenario-tabs,.food-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-.tab{border:1px solid #e2e7dc;background:#f8faf5;color:var(--dark);padding:9px 13px;border-radius:99px;font-weight:700}
-.tab.active{background:#dfe9d9;border-color:#9db394}
-.real-plate{width:min(75vw,390px);aspect-ratio:1;margin:16px auto;border:13px solid #eee4d3;border-radius:50%;background:radial-gradient(circle,#fffdf8 0 69%,#f5eee3 70% 100%);box-shadow:inset 0 0 0 3px #e4d9c8,0 12px 25px #53634b24;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;position:relative}
-.plate-zone{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;padding:9px;position:relative;min-width:0}
-.plate-zone:nth-child(1),.plate-zone:nth-child(3){border-left:1px dashed #d9cdbb}
-.plate-zone:nth-child(1),.plate-zone:nth-child(2){border-bottom:1px dashed #d9cdbb}
-.zone-label{font-size:11px;color:#a69a85;position:absolute;top:6px}
-.plate-item{border:0;background:#ffffffd9;border-radius:14px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 5px #0001}
-.plate-item .emoji{font-size:clamp(24px,4vw,38px);filter:drop-shadow(0 2px 1px #0002)}
-.plate-item small{font-size:10px;color:#59634f}
-.plate-item .remove{font-size:10px;color:#a44}
-.food-groups{display:grid;gap:12px}
-.food-group{background:#fffdf9;border:1px solid #eee8df;border-radius:18px;padding:12px}
-.food-group h3{margin:0 0 9px;color:var(--dark);font-size:16px}
-.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.food-choice{border:1px solid #e4e9dd;background:#f8faf5;border-radius:13px;padding:8px 4px;color:var(--dark);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:75px}
-.food-choice .emoji{font-size:29px}
-.food-choice.selected{background:#f8e8eb;border:2px solid var(--pink)}
-.food-choice small{font-size:12px;font-weight:700}
-.plate-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-.analysis{display:none;text-align:right;background:#fffdf9;border:1px solid #eee8df;border-radius:22px;padding:18px;margin-top:16px;box-shadow:var(--shadow);line-height:1.9}
-.analysis h2{color:var(--dark);margin:0 0 8px}
-.analysis li{margin:5px 0}
-.hint{font-size:13px;color:#7c8676;line-height:1.7}
-@media(max-width:760px){.plate-layout{grid-template-columns:1fr}.food-grid{grid-template-columns:repeat(3,1fr)}.real-plate{width:min(78vw,340px)}.answers{grid-template-columns:1fr}.screen{padding:13px}.hotspot{border-radius:10px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MNT Mind & Food Games | أخصائية التغذية العلاجية رنين غانم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* الهوية البصرية الرسمية لـ MNT Clinic */
+            --sage-dark: #4F6F52;
+            --sage-main: #739072;
+            --sage-light: #A9B388;
+            --sage-soft: #EBF1EA;
+            
+            --pink-dark: #D97D90;
+            --pink-main: #F2B5C1;
+            --pink-soft: #FDF0F3;
+            
+            --bg-cream: #FCF9F2;
+            --bg-white: #FFFFFF;
+            --text-dark: #2C362B;
+            --text-muted: #5F6F5E;
+            
+            --gold-star: #F4B942;
+            --shadow-soft: 0 12px 32px rgba(79, 111, 82, 0.08);
+            --shadow-card: 0 16px 36px rgba(44, 54, 43, 0.07);
+            --radius-lg: 28px;
+            --radius-md: 20px;
+            --radius-pill: 50px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(242, 181, 193, 0.18) 0%, transparent 35%),
+                radial-gradient(circle at 90% 85%, rgba(115, 144, 114, 0.16) 0%, transparent 40%);
+        }
+
+        /* شريط التنقل العلوي */
+        .top-navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--sage-soft);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-logo-svg {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .brand-titles h1 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--sage-dark);
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-titles span {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stars-badge {
+            background: #FFF8E7;
+            border: 2px solid #FBE19C;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 800;
+            color: #9C6B08;
+            font-size: 0.9rem;
+        }
+
+        .specialist-btn {
+            background: var(--sage-soft);
+            color: var(--sage-dark);
+            border: 1.5px solid var(--sage-main);
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .specialist-btn:hover {
+            background: var(--sage-dark);
+            color: white;
+        }
+
+        /* إدارة الشاشات المستقلة */
+        .screen {
+            display: none;
+            animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding-bottom: 60px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ================= الصفحة الرئيسية ================= */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* قسم الترحيب والشخصية */
+        .hero-section {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--sage-soft);
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 36px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .hero-content h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--sage-dark);
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h2 span {
+            color: var(--pink-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 24px;
+            max-width: 580px;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--sage-dark), var(--sage-main));
+            color: white;
+            border: none;
+            padding: 15px 34px;
+            border-radius: var(--radius-pill);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(79, 111, 82, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(79, 111, 82, 0.35);
+        }
+
+        .hero-character-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .floating-sticker {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .speech-bubble {
+            background: var(--sage-soft);
+            color: var(--sage-dark);
+            padding: 10px 18px;
+            border-radius: 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-top: 10px;
+            text-align: center;
+            border: 1.5px solid #D3E0D1;
+        }
+
+        /* خريطة العوالم الثلاثة */
+        .section-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-header h3 {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--sage-dark);
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .worlds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .world-island {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-card);
+            border: 3px solid transparent;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .world-island:hover {
+            transform: translateY(-8px);
+        }
+
+        /* تخصيص هوية كل جزيرة */
+        .world-island.explorers {
+            border-color: #D6E6D3;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F4F9F3 100%);
+        }
+        .world-island.explorers:hover { border-color: var(--sage-main); }
+
+        .world-island.smart {
+            border-color: #F7D6DE;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF4F6 100%);
+        }
+        .world-island.smart:hover { border-color: var(--pink-dark); }
+
+        .world-island.mindful {
+            border-color: #E2DEC9;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F9F7F0 100%);
+        }
+        .world-island.mindful:hover { border-color: #8C8265; }
+
+        .age-pill {
+            align-self: flex-start;
+            padding: 5px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .explorers .age-pill { background: var(--sage-soft); color: var(--sage-dark); }
+        .smart .age-pill { background: var(--pink-soft); color: var(--pink-dark); }
+        .mindful .age-pill { background: #F2EFE4; color: #6B6247; }
+
+        .world-illustration {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 18px;
+            display: block;
+        }
+
+        .world-island h4 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .world-subtitle {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--sage-dark);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .smart .world-subtitle { color: var(--pink-dark); }
+        .mindful .world-subtitle { color: #756B4E; }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .enter-world-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: var(--radius-pill);
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            color: white;
+        }
+
+        .explorers .enter-world-btn { background: var(--sage-dark); }
+        .smart .enter-world-btn { background: var(--pink-dark); }
+        .mindful .enter-world-btn { background: #6E7D65; }
+
+        /* ================= شاشة العالم المستقلة ================= */
+        .world-banner {
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .back-home-btn {
+            background: white;
+            color: var(--text-dark);
+            border: 2px solid rgba(0,0,0,0.08);
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .back-home-btn:hover {
+            background: var(--sage-soft);
+            border-color: var(--sage-main);
+        }
+
+        .games-library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card-preview {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            border: 2px solid var(--sage-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .game-card-preview:hover {
+            transform: translateY(-4px);
+        }
+
+        .game-status-pill {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 12px;
+        }
+
+        .status-next {
+            background: #E6F4EA;
+            color: #1E7E34;
+        }
+
+        .status-planned {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        .game-card-preview h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .game-card-preview p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .game-action-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: var(--radius-pill);
+            border: 2px solid var(--sage-main);
+            background: var(--sage-soft);
+            color: var(--sage-dark);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .game-action-btn:hover {
+            background: var(--sage-dark);
+            color: white;
+        }
+
+        /* رسالة تربوية ثابتة في التذييل */
+        .pedagogical-footer {
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 40px;
+            border-top: 2px dashed #DCE6DA;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .pedagogical-footer strong {
+            color: var(--sage-dark);
+        }
+
+        /* نافذة منبثقة نظيفة للوحة الأخصائية أو تنبيه المرحلة */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 54, 43, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 440px;
+            width: 100%;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.15);
+            border: 3px solid var(--sage-soft);
+        }
+
+        .modal-card h3 {
+            color: var(--sage-dark);
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: var(--sage-dark);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: var(--radius-pill);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* التجاوب مع الآيباد والآيفون */
+        @media (max-width: 900px) {
+            .worlds-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 24px 20px;
+            }
+            .hero-content p {
+                margin-inline: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-titles h1 { font-size: 1rem; }
+            .hero-content h2 { font-size: 1.55rem; }
+            .specialist-btn span { display: none; }
+        }
+    </style>
 </head>
 <body>
-  <main id="home">
-<div class="dashboard">
-<img src="4E524B89-3EA9-4608-A5B2-25F6739210B1.png" alt="MNT Mind and Food Games">
-<button class="hotspot world-balance" aria-label="عالم التوازن" onclick="openScreen('balance')"></button>
-<button class="hotspot world-body" aria-label="عالم صورة الجسم" onclick="openScreen('body')"></button>
-<button class="hotspot world-food" aria-label="عالم الغذاء" onclick="openScreen('food')"></button>
-<button class="hotspot world-feelings" aria-label="عالم المشاعر والأكل" onclick="openScreen('feelings')"></button>
-<button class="hotspot game-cards" aria-label="بطاقات المواقف" onclick="openScreen('cards')"></button>
-<button class="hotspot game-dice" aria-label="حجر النرد" onclick="openScreen('dice')"></button>
-<button class="hotspot game-wheel" aria-label="عجلة الخيارات" onclick="openScreen('wheel')"></button>
-<button class="hotspot game-challenge" aria-label="تحدي الأسبوع" onclick="openScreen('challenge')"></button>
-</div>
-<footer class="brand-footer">
-<strong>MNT Clinic · أخصائية التغذية العلاجية رنين غانم</strong>
-© MNT Clinic – All Rights Reserved
-</footer>
-</main>
 
-<section class="screen" id="balance">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">🌿🥗</div><h1>عالم التوازن</h1><p>نتعلم نختار بوعي، ونبني عادات بتشبه حياتنا.</p></header>
-<div class="panel"><h2>اختاري تجربتك</h2>
-<button class="primary" onclick="openScreen('plate')">🍽️ ركّبي طبقك</button>
-<button class="secondary" onclick="openScreen('challenge')">✨ تحدي اختياراتي</button>
-</div>
-</div>
-</section>
+    <!-- الشريط العلوي الرسمي -->
+    <header class="top-navbar">
+        <div class="brand-box" onclick="goHome()">
+            <!-- شعار MNT مرسوم كـ SVG مخصص -->
+            <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" fill="#EBF1EA" stroke="#739072" stroke-width="3"/>
+                <path d="M32 16C24 16 18 22 18 30C18 40 32 49 32 49C32 49 46 40 46 30C46 22 40 16 32 16Z" fill="#F2B5C1"/>
+                <path d="M32 14C32 14 37 9 43 12C41 17 35 18 32 14Z" fill="#4F6F52"/>
+                <circle cx="27" cy="29" r="2" fill="#2C362B"/>
+                <circle cx="37" cy="29" r="2" fill="#2C362B"/>
+                <path d="M28 34C29.5 36 34.5 36 36 34" stroke="#2C362B" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-titles">
+                <h1>MNT Mind & Food Games</h1>
+                <span>أخصائية التغذية العلاجية رنين غانم</span>
+            </div>
+        </div>
 
-<section class="screen" id="body">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">🌸</div><h1>عالم صورة الجسم وتقبّل الذات</h1><p>نتعلم نشوف حالنا بلطف ونقدّر أجسامنا.</p></header>
-<div class="panel"><h2>بطاقة إلك</h2><p class="prompt">احكي عن شغلة بتحبيها بنفسك، بعيدة عن شكلك الخارجي.</p>
-<button class="primary" onclick="openScreen('cards')">اكتشفي البطاقات</button>
-</div>
-</div>
-</section>
+        <div class="nav-actions">
+            <div class="stars-badge" title="نجوم الاستكشاف المكتسبة">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#F4B942">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span id="starCount">0 نجمة</span>
+            </div>
+            <button class="specialist-btn" onclick="openSpecialistModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>لوحة الأخصائية</span>
+            </button>
+        </div>
+    </header>
 
-<section class="screen" id="food">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">🍎🥑</div><h1>عالم الغذاء والوعي</h1><p>الأكل معرفة وتجربة ومتعة، مش قائمة ممنوعات.</p></header>
-<div class="panel"><button class="primary" onclick="openScreen('plate')">ابدئي تركيب طبقك</button></div>
-</div>
-</section>
+    <!-- ================= الشاشة الرئيسية (بوابة العوالم) ================= -->
+    <main id="homeScreen" class="screen active">
+        <div class="container">
+            <!-- بطاقة الترحيب -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#D97D90"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        عالم التغذية والوعي باللعب — MNT Clinic
+                    </div>
+                    <h2>أهلاً بك في مغامرة <span>العقل والغذاء</span>!</h2>
+                    <p>
+                        هنا لا توجد قواعد مخيفة ولا طعام ممنوع؛ بل رحلة ممتعة لاكتشاف أسرار جسمك، فهم مشاعرك، وتعلم كيف تختار طعامك بذكاء وحب. اختر عالمك وابدأ الاستكشاف!
+                    </p>
+                    <button class="cta-primary" onclick="scrollToWorlds()">
+                        <span>ابدأ المغامرة الآن</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                </div>
 
-<section class="screen" id="feelings">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">💗🧠</div><h1>عالم المشاعر والأكل</h1><p>نستكشف علاقتنا بالأكل ومشاعرنا بدون أحكام.</p></header>
-<div class="panel">
-<button class="primary" onclick="openScreen('dice')">🎲 حجر النرد</button>
-<button class="secondary" onclick="openScreen('cards')">🃏 بطاقات المواقف</button>
-</div>
-</div>
-</section>
+                <!-- شخصية ترحيبية مخصصة SVG -->
+                <div class="hero-character-box">
+                    <svg class="floating-sticker" width="165" height="165" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- هالة خلفية -->
+                        <circle cx="100" cy="100" r="88" fill="#EBF1EA"/>
+                        <circle cx="100" cy="100" r="74" fill="#FDF0F3" stroke="#F2B5C1" stroke-width="3" stroke-dasharray="8 6"/>
+                        <!-- الجسم / معطف الأخصائية الأنيق -->
+                        <path d="M55 170C55 140 75 126 100 126C125 126 145 140 145 170" fill="#FFFFFF" stroke="#739072" stroke-width="3"/>
+                        <path d="M85 126L100 152L115 126" fill="#EBF1EA"/>
+                        <!-- الحجاب / الإطار -->
+                        <path d="M66 95C66 68 80 52 100 52C120 52 134 68 134 95C134 118 122 132 100 132C78 132 66 118 66 95Z" fill="#739072"/>
+                        <!-- الوجه -->
+                        <ellipse cx="100" cy="94" rx="25" ry="28" fill="#FFE6D5"/>
+                        <!-- العيون المبتسمة -->
+                        <path d="M88 90C90 87 94 87 96 90" stroke="#2C362B" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M104 90C106 87 110 87 112 90" stroke="#2C362B" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- خدود وردية -->
+                        <circle cx="84" cy="98" r="4.5" fill="#F2B5C1" opacity="0.75"/>
+                        <circle cx="116" cy="98" r="4.5" fill="#F2B5C1" opacity="0.75"/>
+                        <!-- ابتسامة دافئة -->
+                        <path d="M93 104C96 109 104 109 107 104" stroke="#D97D90" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- ستيكر تفاحة صغيرة بجانبها -->
+                        <circle cx="154" cy="65" r="18" fill="#FFFFFF" stroke="#EBF1EA" stroke-width="2"/>
+                        <path d="M154 56C149 56 145 60 145 65C145 71 154 76 154 76C154 76 163 71 163 65C163 60 159 56 154 56Z" fill="#D97D90"/>
+                        <path d="M154 55C154 55 157 51 161 53" stroke="#4F6F52" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="speech-bubble">أهلاً يا بطل/ة! مستعد/ة نكتشف سوا؟ 🌿</div>
+                </div>
+            </section>
 
-<section class="screen" id="dice">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">🎲</div><h1>حجر النرد</h1><p>كل رمية بتفتح موضوع جديد نحكي فيه ونستكشفه.</p></header>
-<div class="panel">
-<div class="dice" id="die">⚀</div>
-<div class="hint" id="category">جاهزة للتحدي؟</div>
-<div class="prompt" id="question">اضغطي على النرد وخلي الحظ يختار موضوعنا.</div>
-<div class="answers" id="options"></div>
-<div class="feedback" id="response"></div>
-<button class="primary" id="roll" onclick="rollDice()">ارمي النرد</button>
-</div>
-</div>
-</section>
+            <!-- خريطة العوالم الثلاثة -->
+            <div class="section-header" id="worldsMap">
+                <h3>اختر جزيرتك حسب مرحلتك العمرية</h3>
+                <p>كل عالم مصمم بألعاب وتحديات تناسب عمرك وفضولك</p>
+            </div>
 
-<section class="screen" id="cards">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">🃏</div><h1>بطاقات المواقف</h1><p>اقرئي الموقف، فكري فيه، واكتشفي وجه البطاقة الثاني.</p></header>
-<div class="card-stage">
-<div class="flip-card" id="flip" onclick="flipCard()">
-<div class="face front"><div class="symbol" id="cardIcon">💗</div><h2 id="cardTitle">مشاعري</h2><p>اضغطي على البطاقة لاكتشاف السؤال</p></div>
-<div class="face backface"><h2 id="cardTitleBack">خلينا نفكر سوا</h2><p id="cardText">لما تكوني متضايقة، شو الأشياء اللي ممكن تريحك؟</p></div>
-</div>
-</div>
-<div class="panel">
-<div class="feedback" id="cardNote">ما في إجابة صح أو غلط، المهم نفهم حالنا.</div>
-<button class="primary" onclick="nextCard()">بطاقة جديدة</button>
-</div>
-</div>
-</section>
+            <div class="worlds-grid">
+                <!-- العالم الأول: Little Explorers -->
+                <article class="world-island explorers" onclick="openWorld('explorers')">
+                    <div>
+                        <span class="age-pill">6 – 9 سنوات</span>
+                        <!-- رسمة جزيرة المستكشفين SVG -->
+                        <svg class="world-illustration" viewBox="0 0 140 140" fill="none">
+                            <circle cx="70" cy="70" r="62" fill="#EBF1EA"/>
+                            <!-- جزيرة -->
+                            <path d="M25 98C35 82 105 82 115 98C115 110 25 110 25 98Z" fill="#A9B388"/>
+                            <!-- شجرة بروكلي لطيفة -->
+                            <rect x="64" y="64" width="12" height="24" rx="5" fill="#8C7A6B"/>
+                            <circle cx="70" cy="54" r="18" fill="#4F6F52"/>
+                            <circle cx="55" cy="60" r="13" fill="#739072"/>
+                            <circle cx="85" cy="60" r="13" fill="#739072"/>
+                            <!-- نجمة استكشاف -->
+                            <path d="M102 32L105 39L112 40L107 45L108 52L102 48L96 52L97 45L92 40L99 39L102 32Z" fill="#F4B942"/>
+                        </svg>
+                        <h4>Little Explorers</h4>
+                        <div class="world-subtitle">عالم الاكتشاف والمغامرات</div>
+                        <div class="skills-tags">
+                            <span class="skill-tag">مجموعات الطعام</span>
+                            <span class="skill-tag">تركيب الوجبة</span>
+                            <span class="skill-tag">الجوع والشبع</span>
+                            <span class="skill-tag">تسمية المشاعر</span>
+                        </div>
+                    </div>
+                    <button class="enter-world-btn">ادخل عالم المستكشفين ←</button>
+                </article>
 
-<section class="screen" id="wheel">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">🎡</div><h1>عجلة المفاجآت</h1><p>لفّي العجلة واكتشفي تحديا لطيفا.</p></header>
-<div class="panel">
-<div class="wheel" id="wheelArt">🌸</div>
-<div class="prompt" id="wheelText">شو المفاجأة اللي ناطرتك؟</div>
-<button class="primary" onclick="spin()">لفّي العجلة</button>
-</div>
-</div>
-</section>
+                <!-- العالم الثاني: Smart Choices -->
+                <article class="world-island smart" onclick="openWorld('smart')">
+                    <div>
+                        <span class="age-pill">10 – 13 سنة</span>
+                        <!-- رسمة جزيرة الخيارات الذكية SVG -->
+                        <svg class="world-illustration" viewBox="0 0 140 140" fill="none">
+                            <circle cx="70" cy="70" r="62" fill="#FDF0F3"/>
+                            <!-- بطاقة ذكية ومكبر -->
+                            <rect x="38" y="36" width="52" height="68" rx="12" fill="#FFFFFF" stroke="#F2B5C1" stroke-width="3"/>
+                            <line x1="48" y1="52" x2="78" y2="52" stroke="#739072" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="48" y1="65" x2="70" y2="65" stroke="#F2B5C1" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="48" y1="78" x2="75" y2="78" stroke="#A9B388" stroke-width="4" stroke-linecap="round"/>
+                            <!-- عدسة مكبرة -->
+                            <circle cx="88" cy="84" r="18" fill="#EBF1EA" stroke="#4F6F52" stroke-width="4"/>
+                            <line x1="101" y1="97" x2="114" y2="110" stroke="#4F6F52" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <h4>Smart Choices</h4>
+                        <div class="world-subtitle">عالم القرارات والاختيارات الذكية</div>
+                        <div class="skills-tags">
+                            <span class="skill-tag">البطاقة الغذائية</span>
+                            <span class="skill-tag">توازن الوجبات</span>
+                            <span class="skill-tag">حقيقة أم خرافة</span>
+                            <span class="skill-tag">الحصص الغذائية</span>
+                        </div>
+                    </div>
+                    <button class="enter-world-btn">ادخل عالم الخيارات الذكية ←</button>
+                </article>
 
-<section class="screen" id="plate">
-<div class="wrap">
-<button class="back" onclick="openScreen('balance')">← عالم التوازن</button>
-<header class="heading"><div class="emoji">🥗</div><h1>ركّبي طبقك</h1><p>اختاري سيناريو، وضيفي الأطعمة اللي بتحبيها، وبعدها بنستكشف طبقك سوا.</p></header>
-<div class="plate-layout">
-<div class="plate-board">
-<h2>1. اختاري نوع الوجبة</h2>
-<div class="scenario-tabs">
-<button class="tab active" data-scenario="main">🍽️ وجبة رئيسية</button>
-<button class="tab" data-scenario="school">🎒 فطور المدرسة</button>
-<button class="tab" data-scenario="snack">🍓 سناك</button>
-</div>
-<p class="hint" id="scenarioHint">خلينا نركّب وجبة متنوعة ومشبعة.</p>
-<h2>2. ركّبي طبقك</h2>
-<div class="real-plate">
-<div class="plate-zone" data-zone="protein"><span class="zone-label">بروتين</span></div>
-<div class="plate-zone" data-zone="carb"><span class="zone-label">نشويات</span></div>
-<div class="plate-zone" data-zone="produce"><span class="zone-label">خضار وفواكه</span></div>
-<div class="plate-zone" data-zone="extras"><span class="zone-label">إضافات</span></div>
-</div>
-<p class="hint" id="plateCount">لسه ما أضفنا مكونات</p>
-<div class="plate-actions">
-<button class="secondary" onclick="clearPlate()">إعادة الطبق</button>
-<button class="primary" onclick="analyzePlate()">حلّلي طبقي الآن ✨</button>
-</div>
-<div class="analysis" id="plateAnalysis" aria-live="polite"></div>
-</div>
-<div class="food-groups" id="foodGroups"></div>
-</div>
-</div>
-</section>
+                <!-- العالم الثالث: Mindful Me -->
+                <article class="world-island mindful" onclick="openWorld('mindful')">
+                    <div>
+                        <span class="age-pill">14 – 18 سنة</span>
+                        <!-- رسمة جزيرة الوعي والذات SVG -->
+                        <svg class="world-illustration" viewBox="0 0 140 140" fill="none">
+                            <circle cx="70" cy="70" r="62" fill="#F2EFE4"/>
+                            <!-- قلب متوازن وأوراق شجر -->
+                            <path d="M70 102C70 102 36 80 36 57C36 45 45 37 56 37C63 37 68 41 70 46C72 41 77 37 84 37C95 37 104 45 104 57C104 80 70 102 70 102Z" fill="#F2B5C1" stroke="#D97D90" stroke-width="2.5"/>
+                            <!-- غصن سلام ووعي -->
+                            <path d="M52 72C62 62 78 62 88 72" stroke="#4F6F52" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="70" cy="60" r="5" fill="#4F6F52"/>
+                        </svg>
+                        <h4>Mindful Me</h4>
+                        <div class="world-subtitle">عالم الوعي واكتشاف الذات</div>
+                        <div class="skills-tags">
+                            <span class="skill-tag">الأكل الواعي</span>
+                            <span class="skill-tag">صورة الجسم</span>
+                            <span class="skill-tag">المشاعر والأكل</span>
+                            <span class="skill-tag">تأثير السوشيال ميديا</span>
+                        </div>
+                    </div>
+                    <button class="enter-world-btn">ادخل عالم الوعي والذات ←</button>
+                </article>
+            </div>
+        </div>
+    </main>
 
-<section class="screen" id="challenge">
-<div class="wrap">
-<button class="back" onclick="goHome()">← الرئيسية</button>
-<header class="heading"><div class="emoji">✨</div><h1>تحدي الأسبوع</h1><p>عادة صغيرة ممكن تضيف فرق لطيف ليومك.</p></header>
-<div class="panel">
-<div class="prompt" id="challengeText">اختاري تحديا جديدا وابدئي بخطوة بسيطة.</div>
-<button class="primary" onclick="newChallenge()">اعطيني تحدي جديد</button>
-</div>
-</div>
-</section>
-  <script>
-const screens=document.querySelectorAll('.screen');
+    <!-- ================= الشاشة المستقلة للعوالم (تتغير ديناميكياً بهوية كل عالم) ================= -->
+    <section id="worldScreen" class="screen">
+        <div class="container">
+            <button class="back-home-btn" onclick="goHome()">
+                <span>→ العودة إلى خريطة العوالم</span>
+            </button>
 
-function openScreen(id){
- document.getElementById('home').style.display='none';
- screens.forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
-}
+            <div id="worldBanner" class="world-banner">
+                <!-- يتم ملؤه برمجياً حسب العالم المختار -->
+            </div>
 
-function goHome(){
- screens.forEach(s=>s.classList.remove('active'));
- document.getElementById('home').style.display='block';
- window.scrollTo(0,0);
-}
+            <div class="section-header" style="text-align: right;">
+                <h3>مكتبة ألعاب هذا العالم</h3>
+                <p>كل لعبة مصممة بمراحل تفاعلية وتغذية راجعة تعليمية بدون أي أحكام</p>
+            </div>
 
-const diceCards=[
- ['مشاعري والأكل 💗','مرات بنكون متضايقين وبنشتهي أكلة بنحبها. صار معك هيك؟',['آه، بصير معي','مرات','مش متأكدة']],
- ['مواقف الطعام 🍽️','لو كنتِ مع صاحباتك وطلبوا أكلة بتحبيها، شو ممكن تعملي؟',['بشاركهم','بشوف شو بناسبني','بستكشف الخيارات']],
- ['أفكاري عن الأكل 🧠','لو سمعتي معلومة غذائية جديدة، كيف بتتأكدي منها؟',['بسأل مختص','بدور على مصدر موثوق','بفكر فيها']],
- ['علاقتي بجسمي 🌸','شو إشي بتحبيه بجسمك لأنه بيساعدك تعملي أشياء بتحبيها؟',['الحركة','القوة','لسه بكتشف']],
- ['تأثير الآخرين 👭','لو حدا علّق على أكلك، شو ممكن يساعدك؟',['أحكي بهدوء','أتجاهل التعليق','أغير الموضوع']],
- ['تحدي لطيف ✨','اختاري عادة صغيرة حابة تجربيها هالأسبوع.',['أجرب وصفة جديدة','أضيف تنوع لوجباتي','أنتبه لإشارات جسمي']]
-];
+            <div id="worldGamesList" class="games-library-grid">
+                <!-- يتم ملؤه بالألعاب المعتمدة لكل عالم -->
+            </div>
+        </div>
+    </section>
 
-function rollDice(){
- const b=document.getElementById('roll');
- const d=document.getElementById('die');
- b.disabled=true;
- d.classList.remove('rolling');
- void d.offsetWidth;
- d.classList.add('rolling');
- document.getElementById('question').textContent='النرد عم يلف… 🎲';
- document.getElementById('options').innerHTML='';
- document.getElementById('response').style.display='none';
- setTimeout(()=>{
-  const n=Math.floor(Math.random()*6);
-  const item=diceCards[n];
-  d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][n];
-  document.getElementById('category').textContent=item[0];
-  document.getElementById('question').textContent=item[1];
-  document.getElementById('options').innerHTML=item[2].map(x=>`<button class="answer" onclick="pickAnswer(this)">${x}</button>`).join('');
-  b.disabled=false;
- },900);
-}
+    <!-- التذييل التربوي المعتمد في الوثيقة -->
+    <footer class="pedagogical-footer">
+        <p>
+            <strong>قاعدة MNT Clinic التربوية:</strong> لا توجد عقوبات بسبب الاختيارات الغذائية، ولا تصنيف إلى ناجحين وفاشلين، ولا ربط لقيمة الشخص بوزنه أو شكل جسمه.
+        </p>
+        <p style="margin-top: 6px; font-size: 0.82rem;">© 2026 MNT Mind & Food Games — بإشراف أخصائية التغذية العلاجية رنين غانم</p>
+    </footer>
 
-function pickAnswer(el){
- document.querySelectorAll('#options .answer').forEach(x=>x.classList.remove('chosen'));
- el.classList.add('chosen');
- const msgs=['حلو إنك شاركتينا تفكيرك 💗','كل شخص إله تجربته الخاصة 🌸','حتى لو مش متأكدة، عادي جدا ✨'];
- const r=document.getElementById('response');
- r.textContent=msgs[Math.floor(Math.random()*msgs.length)];
- r.style.display='block';
-}
+    <!-- نافذة تنبيه المرحلة / لوحة الأخصائية -->
+    <div id="infoModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <h3 id="modalTitle">عنوان</h3>
+            <p id="modalBody">محتوى</p>
+            <button class="modal-close" onclick="closeModal()">حسناً، فهمت</button>
+        </div>
+    </div>
 
-const cards=[
- ['💗','مشاعري','لما تكوني متضايقة، شو الأشياء اللي ممكن تريحك؟'],
- ['🥗','اختياراتي','شو أكلة بتحسي إنها بتعطيكي طاقة وبتحبي طعمها؟'],
- ['🌷','صورتي عن نفسي','شو صفة بتحبيها بنفسك بعيدة عن الشكل؟'],
- ['🍫','الاستمتاع بالأكل','شو أكلة بتربطك بذكرى حلوة؟'],
- ['🧠','أفكاري','كيف بتتأكدي من صحة المعلومة الغذائية؟'],
- ['✨','تغيير صغير','شو عادة بسيطة حابة تضيفيها ليومك؟']
-];
+    <script>
+        // بيانات العوالم المعتمدة في الدستور (الوثيقة المرجعية)
+        const WORLDS_DATA = {
+            explorers: {
+                title: "Little Explorers — عالم الاكتشاف والمغامرات",
+                age: "الفئة العمرية: 6 – 9 سنوات",
+                description: "هنا نتعرف على ألوان الطعام، نركب أطباقاً لذيذة، ونستمع لإشارات بطننا ومشاعرنا بطريقة ممتعة وبالصور.",
+                bannerBg: "linear-gradient(135deg, #EBF1EA 0%, #FFFFFF 100%)",
+                borderColor: "#739072",
+                accentColor: "#4F6F52",
+                games: [
+                    {
+                        name: "تحدي تركيب الطبق",
+                        status: "المرحلة الثانية (اللعبة القادمة)",
+                        statusClass: "status-next",
+                        desc: "اختر وجبتك المفضلة وأضف المكونات المتنوعة إلى الطبق لنكتشف معاً كيف تغذي جسمك."
+                    },
+                    {
+                        name: "صنّف الأطعمة",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "اسحب كل طعام إلى بيته الصحيح وتعرف على سر قوة كل مجموعة غذائية."
+                    },
+                    {
+                        name: "النرد والمغامرة",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "ارمِ النرد ثلاثي الأبعاد واكتشف تحدياً ومعلومة جديدة في كل خطوة."
+                    },
+                    {
+                        name: "المشاعر وإشارات بطني",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "هل أنا جائع فعلاً أم أشعر بالملل أو الفرح؟ لعبة تساعدك على فهم جسمك."
+                    }
+                ]
+            },
+            smart: {
+                title: "Smart Choices — عالم القرارات والاختيارات الذكية",
+                age: "الفئة العمرية: 10 – 13 سنة",
+                description: "كن محققاً غذائياً! تعلم كيف تقرأ الملصقات، تميّز بين الحقيقة والخرافة، وتبني وجباتك بذكاء واستقلالية.",
+                bannerBg: "linear-gradient(135deg, #FDF0F3 0%, #FFFFFF 100%)",
+                borderColor: "#F2B5C1",
+                accentColor: "#D97D90",
+                games: [
+                    {
+                        name: "تحدي تركيب الطبق المتوازن",
+                        status: "المرحلة الثانية (اللعبة القادمة)",
+                        statusClass: "status-next",
+                        desc: "صمّم وجبة متوازنة للمدرسة أو بعد الرياضة واحصل على تحليل ذكي لاختياراتك."
+                    },
+                    {
+                        name: "لعبة البطاقات الذكية",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "اقلب البطاقة واقرأ الموقف اليومي ثم اختر القرار الأنسب واكتشف السبب العلمي."
+                    },
+                    {
+                        name: "عجلة المفاجآت",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "أدر العجلة التفاعلية وواجه تحديات سريعة حول الحصص والمكونات."
+                    },
+                    {
+                        name: "صح أم خرافة؟",
+                        status: "مكتبة التوسع",
+                        statusClass: "status-planned",
+                        desc: "اختبر معلوماتك واكشف أشهر الخرافات الغذائية المنتشرة."
+                    }
+                ]
+            },
+            mindful: {
+                title: "Mindful Me — عالم الوعي واكتشاف الذات",
+                age: "الفئة العمرية: 14 – 18 سنة",
+                description: "مساحة آمنة لفهم علاقتك بالطعام، التعامل مع ضغوط السوشيال ميديا والمقارنات، وبناء عادات صحية مستدامة بوعي.",
+                bannerBg: "linear-gradient(135deg, #F2EFE4 0%, #FFFFFF 100%)",
+                borderColor: "#A9B388",
+                accentColor: "#5F6F5E",
+                games: [
+                    {
+                        name: "مختبر الوجبة الواعية",
+                        status: "المرحلة الثانية (اللعبة القادمة)",
+                        statusClass: "status-next",
+                        desc: "ركّب وجبتك حسب طاقتك ويومك، وتعرف على التوازن بعيداً عن أي حرمان."
+                    },
+                    {
+                        name: "المشاعر والجوع العاطفي",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "مواقف حياتية واقعية تساعدك على التمييز بين الجوع الجسدي والاحتياج العاطفي."
+                    },
+                    {
+                        name: "بطاقات الوعي وصورة الجسم",
+                        status: "ضمن المكتبة الأساسية",
+                        statusClass: "status-planned",
+                        desc: "تأمل في رسائل المجتمع ووسائل التواصل واكتشف طرقاً صحية لتقدير ذاتك."
+                    },
+                    {
+                        name: "ميزان المعلومات",
+                        status: "مكتبة التوسع",
+                        statusClass: "status-planned",
+                        desc: "قارن بين الترندات الغذائية السريعة وبين الأدلة العلمية الموثوقة."
+                    }
+                ]
+            }
+        };
 
-let cardIndex=0;
+        // التمرير السلس لخريطة العوالم
+        function scrollToWorlds() {
+            document.getElementById('worldsMap').scrollIntoView({ behavior: 'smooth' });
+        }
 
-function renderCard(){
- const c=cards[cardIndex%cards.length];
- document.getElementById('cardIcon').textContent=c[0];
- document.getElementById('cardTitle').textContent=c[1];
- document.getElementById('cardText').textContent=c[2];
- document.getElementById('flip').classList.remove('flipped');
- document.getElementById('cardNote').style.display='none';
-}
+        // الانتقال إلى شاشة مستقلة كاملة للعالم
+        function openWorld(worldKey) {
+            const data = WORLDS_DATA[worldKey];
+            if (!data) return;
 
-function flipCard(){
- document.getElementById('flip').classList.toggle('flipped');
- document.getElementById('cardNote').style.display='block';
-}
+            const banner = document.getElementById('worldBanner');
+            banner.style.background = data.bannerBg;
+            banner.style.border = `2.5px solid ${data.borderColor}`;
+            banner.innerHTML = `
+                <div>
+                    <span style="display:inline-block; background:white; color:${data.accentColor}; padding:5px 14px; border-radius:50px; font-weight:800; font-size:0.85rem; margin-bottom:10px; border:1.5px solid ${data.borderColor};">
+                        ${data.age}
+                    </span>
+                    <h2 style="font-size:1.75rem; font-weight:900; color:#2C362B; margin-bottom:8px;">${data.title}</h2>
+                    <p style="color:#5F6F5E; max-width:680px; line-height:1.7;">${data.description}</p>
+                </div>
+            `;
 
-function nextCard(){
- cardIndex++;
- renderCard();
-}
+            const gamesList = document.getElementById('worldGamesList');
+            gamesList.innerHTML = data.games.map(game => `
+                <div class="game-card-preview">
+                    <div>
+                        <span class="game-status-pill ${game.statusClass}">${game.status}</span>
+                        <h4>${game.name}</h4>
+                        <p>${game.desc}</p>
+                    </div>
+                    <button class="game-action-btn" onclick="previewGameStage('${game.name}')">
+                        معاينة خطة اللعبة
+                    </button>
+                </div>
+            `).join('');
 
-const challenges=[
- 'جربي وصفة جديدة بتحبيها 🌷',
- 'اختاري وجبة وشاركي تحضيرها مع شخص بتحبيه 💗',
- 'لاحظي كيف بتحسي قبل وبعد وجبتك بدون أحكام 🌿',
- 'اكتشفي فاكهة أو خضار جديدة 🍎',
- 'خدي استراحة لطيفة خلال يومك ☀️'
-];
+            document.getElementById('homeScreen').classList.remove('active');
+            document.getElementById('worldScreen').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-let rotation=0;
+        // العودة للصفحة الرئيسية
+        function goHome() {
+            document.getElementById('worldScreen').classList.remove('active');
+            document.getElementById('homeScreen').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-function spin(){
- rotation+=1440+Math.random()*360;
- document.getElementById('wheelArt').style.transform=`rotate(${rotation}deg)`;
- document.getElementById('wheelText').textContent='العجلة عم تختارلك…';
- setTimeout(()=>{
-  document.getElementById('wheelText').textContent=challenges[Math.floor(Math.random()*challenges.length)];
- },2800);
-}
+        // التنبيه المنظم حسب قواعد العمل (عدم القفز للكود قبل اعتماد المرحلة)
+        function previewGameStage(gameName) {
+            showModal(
+                `جاهزون لبناء: ${gameName}`,
+                "نحن الآن في [المرحلة الأولى: تثبيت التصميم الرئيسي والعوالم المستقلة]. بمجرد اعتمادك لهذا التصميم وتجربته، سننتقل مباشرة إلى [المرحلة الثانية] لبناء لعبة (تحدي تركيب الطبق) بكامل تفاعلاتها وتحليلها التعليمي."
+            );
+        }
 
-function newChallenge(){
- document.getElementById('challengeText').textContent=challenges[Math.floor(Math.random()*challenges.length)];
-}
+        function openSpecialistModal() {
+            showModal(
+                "لوحة الأخصائية رنين غانم (المرحلة الخامسة)",
+                "هذه المساحة مخصصة لإدارة ملفات المشاركين، متابعة العوالم والمهارات المكتسبة، وتعديل محتوى التحديات برقم سري خاص بكِ. سيتم بناؤها في المرحلة الخامسة حسب خطة المشروع."
+            );
+        }
 
-// Plate builder
-const foodData=[
- {title:'مصادر البروتين والألبان',zone:'protein',items:[
-  ['دجاج','🍗','protein'],['بيض','🥚','protein'],['تونة','🐟','protein'],
-  ['حمص','🫘','protein'],['لبنة','🥣','protein'],['جبنة','🧀','protein'],['لبن','🥛','protein']
- ]},
- {title:'مصادر النشويات',zone:'carb',items:[
-  ['خبز','🍞','carb'],['أرز','🍚','carb'],['بطاطا','🥔','carb'],
-  ['معكرونة','🍝','carb'],['شوفان','🌾','carb'],['ذرة','🌽','carb']
- ]},
- {title:'الخضار والفواكه',zone:'produce',items:[
-  ['خيار','🥒','veg'],['بندورة','🍅','veg'],['جزر','🥕','veg'],
-  ['خس','🥬','veg'],['تفاح','🍎','fruit'],['موز','🍌','fruit'],
-  ['فراولة','🍓','fruit'],['برتقال','🍊','fruit']
- ]},
- {title:'إضافات وسناكات',zone:'extras',items:[
-  ['مكسرات','🥜','fat'],['شوكولاتة','🍫','treat'],['شيبس','🥔','treat'],
-  ['بسكويت','🍪','treat'],['فشار','🍿','treat'],['عصير','🧃','drink']
- ]}
-];
+        function showModal(title, body) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = body;
+            document.getElementById('infoModal').classList.add('open');
+        }
 
-let plateItems=[];
-let mealScenario='main';
-
-const scenarioText={
- main:'خلينا نركّب وجبة متنوعة ومشبعة.',
- school:'اختاري فطور مدرسة عملي وسهل الحمل حسب يومك.',
- snack:'السناك ممكن يكون بسيط أو أكثر من مكوّن حسب جوعك واحتياجك.'
-};
-
-function buildFoodGroups(){
- const host=document.getElementById('foodGroups');
- host.innerHTML='';
- foodData.forEach(group=>{
-  const box=document.createElement('div');
-  box.className='food-group';
-  box.innerHTML=`<h3>${group.title}</h3><div class="food-grid"></div>`;
-  const grid=box.querySelector('.food-grid');
-  group.items.forEach(([name,emoji,tag])=>{
-   const b=document.createElement('button');
-   b.className='food-choice';
-   b.type='button';
-   b.innerHTML=`<span class="emoji">${emoji}</span><small>${name}</small>`;
-   b.onclick=()=>addFood(name,emoji,tag,group.zone);
-   grid.appendChild(b);
-  });
-  host.appendChild(box);
- });
-}
-
-function addFood(name,emoji,tag,zone){
- plateItems.push({name,emoji,tag,zone});
- renderPlate();
-}
-
-function renderPlate(){
- document.querySelectorAll('.plate-zone').forEach(zone=>{
-  const key=zone.dataset.zone;
-  zone.innerHTML=`<span class="zone-label">${({
-   protein:'بروتين',
-   carb:'نشويات',
-   produce:'خضار وفواكه',
-   extras:'إضافات'
-  })[key]}</span>`;
-
-  plateItems.forEach((item,index)=>{
-   if(item.zone!==key)return;
-   const b=document.createElement('button');
-   b.className='plate-item';
-   b.type='button';
-   b.title='اضغطي لإزالة '+item.name;
-   b.innerHTML=`<span class="emoji">${item.emoji}</span><small>${item.name}</small><span class="remove">إزالة ×</span>`;
-   b.onclick=()=>{
-    plateItems.splice(index,1);
-    renderPlate();
-   };
-   zone.appendChild(b);
-  });
- });
-
- document.getElementById('plateCount').textContent=
-  plateItems.length
-  ?`مكونات طبقك: ${plateItems.length} — اضغطي على أي مكوّن لإزالته`
-  :'لسه ما أضفنا مكونات';
-
- document.getElementById('plateAnalysis').style.display='none';
-
- document.querySelectorAll('.food-choice').forEach(b=>{
-  const label=b.querySelector('small').textContent;
-  b.classList.toggle('selected',plateItems.some(x=>x.name===label));
- });
-}
-
-function clearPlate(){
- plateItems=[];
- renderPlate();
-}
-
-document.querySelectorAll('[data-scenario]').forEach(b=>{
- b.addEventListener('click',()=>{
-  mealScenario=b.dataset.scenario;
-  document.querySelectorAll('[data-scenario]').forEach(x=>x.classList.toggle('active',x===b));
-  document.getElementById('scenarioHint').textContent=scenarioText[mealScenario];
-  document.getElementById('plateAnalysis').style.display='none';
- });
-});
-
-function analyzePlate(){
- const panel=document.getElementById('plateAnalysis');
- panel.style.display='block';
-
- if(!plateItems.length){
-  panel.innerHTML='<h2>🌸 نبدأ سوا</h2><p>لسه ما اخترتي مكونات. اختاري أطعمة بتحبيها من القائمة، وبعدها بنشوف طبقك مع بعض.</p>';
-  return;
- }
-
- const tags=new Set(plateItems.map(x=>x.tag));
- let strengths=[],ideas=[];
-
- if(tags.has('protein'))strengths.push('في اختيارك مصدر بروتين، وهذا بيساهم في بناء وجبة متنوعة.');
- if(tags.has('carb'))strengths.push('أضفتي مصدر نشويات، وهو مصدر مهم للطاقة.');
- if(tags.has('veg')||tags.has('fruit'))strengths.push('في خضار أو فواكه بتضيف ألياف ومغذيات متنوعة.');
- if(tags.has('fat'))strengths.push('المكسرات بتضيف دهون غير مشبعة ومغذيات للوجبة.');
- if(tags.has('treat'))strengths.push('في صنف بتحبيه، والحلويات والسناكات مش ممنوعة ولا بتخلي اختيارك غلط.');
-
- if(!strengths.length){
-  strengths.push('بلشنا باختياراتك المفضلة، ومنقدر نبني عليها ونضيف تنوع حسب نوع الوجبة.');
- }
-
- if(mealScenario==='main'){
-  if(!tags.has('protein'))ideas.push('ممكن تضيفي مصدر بروتين مثل البيض أو الدجاج أو الحمص.');
-  if(!tags.has('carb'))ideas.push('ممكن تضيفي مصدر نشويات مثل الخبز أو الأرز أو البطاطا.');
-  if(!tags.has('veg'))ideas.push('جربي تضيفي خضار مثل الخيار أو البندورة أو الجزر.');
- }else if(mealScenario==='school'){
-  if(!tags.has('protein'))ideas.push('ممكن تضيفي لبنة أو جبنة أو بيضة أو حمص حسب المتاح وسهولة الحمل.');
-  if(!tags.has('carb'))ideas.push('ممكن تضيفي خبز أو شوفان أو مصدر نشويات بتحبيه.');
-  if(!tags.has('fruit')&&!tags.has('veg'))ideas.push('حبة فاكهة أو خضار مقطعة ممكن تضيف تنوع لطيف.');
- }else{
-  if(plateItems.length===1)ideas.push('إذا لسه جوعانة، ممكن تضيفي مكوّن ثاني مثل لبن أو فاكهة أو مكسرات حسب رغبتك.');
-  if(!tags.has('protein')&&!tags.has('fat'))ideas.push('لو بدك سناك يشبع لفترة أطول، جربي تضيفي لبن أو مكسرات أو جبنة.');
- }
-
- const list=a=>a.map(x=>`<li>${x}</li>`).join('');
-
- panel.innerHTML=`
- <h2>🌸 خلينا نشوف طبقك</h2>
- <p><b>اختياراتك:</b> ${plateItems.map(x=>x.name).join('، ')}</p>
- <h3>✨ نقاط القوة</h3>
- <ul>${list(strengths)}</ul>
- ${ideas.length
-  ?`<h3>🌱 أفكار ممكن تطوري فيها الوجبة</h3><ul>${list(ideas)}</ul>`
-  :'<p>في اختيارات متنوعة للمجموعات الغذائية المناسبة لهذا السيناريو. كمان الكميات بتعتمد على جوعك واحتياجك.</p>'}
- ${tags.has('treat')
-  ?'<p>💗 الشوكولاتة والحلويات مش ممنوعة، لكنها ما بتعوض وحدها مكونات الوجبة الرئيسية.</p>'
-  :''}
- <p><b>التوازن مش امتحان، وكل وجبة فرصة نتعلم منها 🥰</b></p>`;
-}
-
-buildFoodGroups();
-renderPlate();
-renderCard();
-</script>
+        function closeModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+    </script>
 </body>
 </html>
-  
