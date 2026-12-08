@@ -578,7 +578,6 @@
             font-weight: 600;
         }
 
-        /* شاشات الألعاب والعوالم */
         .world-full-header {
             background: #FFFFFF;
             border-radius: var(--radius-xl);
@@ -692,30 +691,48 @@
             box-shadow: var(--shadow-card);
         }
 
-        /* تركيب الطبق */
+        .meal-mode-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 10px;
+        }
+
+        .mode-chip {
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--ink-main);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .mode-chip.active {
+            background: var(--pink-deep);
+            color: #FFFFFF;
+            border-color: var(--pink-deep);
+        }
+
         .preset-meals-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin: 12px 0 18px;
+            margin: 8px 0 18px;
         }
 
         .preset-btn {
             padding: 7px 14px;
             border-radius: var(--radius-pill);
             border: 1.5px solid var(--border-soft);
-            background: #FFFFFF;
-            color: var(--ink-main);
+            background: var(--sage-tint);
+            color: var(--sage-deep);
             font-family: 'Cairo', sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
-        }
-
-        .preset-btn.active {
-            background: var(--sage-deep);
-            color: #FFFFFF;
-            border-color: var(--sage-deep);
         }
 
         .plate-workspace {
@@ -811,10 +828,9 @@
             cursor: pointer;
         }
 
-        /* بطاقات المواقف */
         .flip-card-stage {
             perspective: 1000px;
-            max-width: 540px;
+            max-width: 560px;
             margin: 18px auto;
         }
 
@@ -857,7 +873,6 @@
             background: #FFFFFF;
         }
 
-        /* نرد المشاعر وعجلة الخيارات */
         .dice-cube-box {
             width: 118px;
             height: 118px;
@@ -1109,7 +1124,7 @@
                 </button>
 
                 <div class="top-tools">
-                    <button class="icon-pill-btn" onclick="openNotice('لوحة الأخصائية', 'لوحة خاصة بأخصائية التغذية العلاجية رنين غانم لمتابعة التقدم والملفات والتقارير، ورح نخصّصها وتفاصيلها بعد ما نراجع الألعاب سوا.')">
+                    <button class="icon-pill-btn" onclick="openNotice('لوحة الأخصائية', 'لوحة خاصة بأخصائية التغذية العلاجية رنين غانم لمتابعة التقدم والملفات والتقارير، ورح نخصّصها بعد ما نكمّل مراجعة الألعاب.')">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A6347" stroke-width="2.2">
                             <rect x="3" y="11" width="18" height="11" rx="2"/>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -1117,7 +1132,7 @@
                         <span>لوحة الأخصائية</span>
                     </button>
 
-                    <button class="icon-circle-btn" onclick="openNotice('كل الألعاب جاهزة للتجربة', 'صار فيكِ تفوتي على تركيب الطبق، بطاقات المواقف، نرد المشاعر، وعجلة الخيارات وتعطيني تعديلاتك الكاملة على كل قسم.')">
+                    <button class="icon-circle-btn" onclick="openNotice('تصحيح الإجابات في النرد', 'عدّلنا إجابات نرد المشاعر بحيث «أرجع آكل باعتدال بدون تعويض قاسي» هو الخيار الصح والداعم، و«أعاقب حالي وأمنع حالي» يفتح التعديل اللطيف.')">
                         <span class="notif-dot"></span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A6347" stroke-width="2.2">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -1264,7 +1279,7 @@
                                     <circle cx="44" cy="49" r="5.5" fill="#E5BE6B"/>
                                 </svg>
                                 <h5>تركيب الطبق</h5>
-                                <p>وجبات جاهزة وتركيب وتعديل</p>
+                                <p>وجبات وسناك واقعي وتعديل</p>
                                 <button class="circle-arrow-btn" type="button">←</button>
                             </div>
 
@@ -1302,7 +1317,7 @@
                                     <circle cx="45" cy="42" r="7" fill="#E89CAE"/>
                                 </svg>
                                 <h5>عجلة الخيارات</h5>
-                                <p>مفاجآت وأسئلة للتفكير والحوار</p>
+                                <p>خيارات أوسع ومواقف يومية</p>
                                 <button class="circle-arrow-btn" type="button">←</button>
                             </div>
                         </div>
@@ -1339,7 +1354,6 @@
                 </div>
             </section>
 
-            <!-- شاشة العالم المستقلة الكاملة -->
             <section id="view-world-detail" class="view-section">
                 <button class="back-pill" onclick="switchView('home')">
                     <span>→ العودة إلى الرئيسية</span>
@@ -1348,22 +1362,22 @@
                 <div id="worldDetailGames" class="world-games-grid"></div>
             </section>
 
-            <!-- 1. لعبة تركيب الطبق مع وجبات جاهزة وتعديل -->
+            <!-- 1. لعبة تركيب الطبق -->
             <section id="view-game-plate" class="view-section">
                 <button class="back-pill" onclick="switchView('home')">
                     <span>→ العودة إلى الرئيسية</span>
                 </button>
                 <div class="game-shell">
-                    <span class="badge-stage stage-ready">تركيب الطبق • وجبات جاهزة وتعديل بالعامية</span>
-                    <h2 style="font-size:1.45rem; font-weight:900; color:var(--sage-deep); margin-top:4px;">ركّبي طبقك أو اختاري وجبة جاهزة وعدّليها</h2>
-                    <p style="color:var(--ink-sub); font-size:0.9rem; margin-top:4px;">فيكي تختاري وجبة مقترحة جاهزة كخطوة بداية، أو تركّبي مكوناتك وتعدّليها متى ما بدك.</p>
+                    <span class="badge-stage stage-ready">تركيب الطبق • وجبات + سناك واقعي بدون إجبار</span>
+                    <h2 style="font-size:1.45rem; font-weight:900; color:var(--sage-deep); margin-top:4px;">ركّبي وجبتك أو السناك بواقعية ومرونة</h2>
+                    <p style="color:var(--ink-sub); font-size:0.9rem; margin-top:4px;">اختاري إذا بدك <strong>وجبة رئيسية</strong> أو <strong>سناك</strong>؛ بالسناك ما في أي إجبار لإضافة بروتين أو سعرات زيادة إذا اخترتِ فواكه أو مكسرات مثلاً.</p>
 
-                    <div class="preset-meals-bar">
-                        <button type="button" class="preset-btn" onclick="loadPreset('breakfast_classic')">وجبة جاهزة: فطور لبنة وزيت</button>
-                        <button type="button" class="preset-btn" onclick="loadPreset('lunch_balanced')">وجبة جاهزة: غداء دجاج وسلطة</button>
-                        <button type="button" class="preset-btn" onclick="loadPreset('snack_calm')">وجبة جاهزة: سناك فواكه ومكسرات</button>
-                        <button type="button" class="preset-btn" onclick="clearPlate()">صحن جديد فارغ</button>
+                    <div class="meal-mode-bar">
+                        <button type="button" class="mode-chip active" id="modeMainBtn" onclick="setMealMode('main')">وجبة رئيسية (فطور / غداء / عشاء)</button>
+                        <button type="button" class="mode-chip" id="modeSnackBtn" onclick="setMealMode('snack')">سناك خفيف أو مرن</button>
                     </div>
+
+                    <div class="preset-meals-bar" id="presetBar"></div>
 
                     <div class="plate-workspace">
                         <div class="ing-grid" id="ingredientsList"></div>
@@ -1391,7 +1405,7 @@
                 </div>
             </section>
 
-            <!-- 2. لعبة بطاقات المواقف مع تعديل بالعامية -->
+            <!-- 2. لعبة بطاقات المواقف -->
             <section id="view-game-cards" class="view-section">
                 <button class="back-pill" onclick="switchView('home')">
                     <span>→ العودة إلى الرئيسية</span>
@@ -1402,7 +1416,7 @@
 
                     <div class="flip-card-stage">
                         <div class="flip-card-inner" id="cardBox">
-                            <div style="font-size:0.8rem; font-weight:800; color:var(--pink-deep); margin-bottom:6px;" id="cardCounter">بطاقة 1 من 3</div>
+                            <div style="font-size:0.8rem; font-weight:800; color:var(--pink-deep); margin-bottom:6px;" id="cardCounter">بطاقة 1 من 5</div>
                             <h3 style="font-size:1.15rem; font-weight:900; margin-bottom:12px;" id="cardSituation"></h3>
                             <div class="choice-list" id="cardChoices"></div>
                         </div>
@@ -1425,9 +1439,9 @@
                     <span>→ العودة إلى الرئيسية</span>
                 </button>
                 <div class="game-shell" style="text-align:center;">
-                    <span class="badge-stage stage-ready">نرد المشاعر • رمي وتعديل لطيف</span>
+                    <span class="badge-stage stage-ready">نرد المشاعر • 6 أوجه وخيارات متعددة</span>
                     <h2 style="font-size:1.45rem; font-weight:900; color:var(--sage-deep); margin-top:4px;">نرد المشاعر والجوع</h2>
-                    <p style="color:var(--ink-sub); font-size:0.9rem; margin-top:4px;">ارمي النرد وشوفي شو بيطلع لك شعور أو موقف، وبعدها اختاري استجابتك وعدّليها لو بدك.</p>
+                    <p style="color:var(--ink-sub); font-size:0.9rem; margin-top:4px;">ارمي النرد وشوفي شو بيطلع لك موقف أو شعور، واختاري من الخيارات المتعددة.</p>
 
                     <div class="dice-cube-box" id="diceBox">
                         <span style="font-size:0.75rem; font-weight:800; color:var(--ink-sub);">الرقم</span>
@@ -1458,7 +1472,7 @@
                     <span>→ العودة إلى الرئيسية</span>
                 </button>
                 <div class="game-shell" style="text-align:center;">
-                    <span class="badge-stage stage-ready">عجلة الخيارات • تحديات وتعديل بالعامية</span>
+                    <span class="badge-stage stage-ready">عجلة الخيارات • 6 تحديات وخيارات أوسع</span>
                     <h2 style="font-size:1.45rem; font-weight:900; color:var(--sage-deep); margin-top:4px;">عجلة الخيارات اليومية</h2>
 
                     <div class="wheel-dial-box" id="wheelBox">
@@ -1483,7 +1497,6 @@
                 </div>
             </section>
 
-            <!-- التبويبات الجانبية الأخرى -->
             <section id="view-worlds" class="view-section">
                 <h2 class="block-title">جميع العوالم والمسارات</h2>
                 <div class="worlds-row" id="worldsTabClone"></div>
@@ -1555,106 +1568,54 @@
             { id: "grain", name: "رز / برغل / فريكة", group: "نشويات", type: "carb", art: "grain" },
             { id: "oil", name: "زيت زيتون", group: "دهون صحية", type: "fat", art: "oil" },
             { id: "nuts", name: "مكسرات", group: "دهون صحية", type: "fat", art: "nuts" },
-            { id: "fruit", name: "فواكه موسمية", group: "طاقة وفيتامين", type: "fruit", art: "fruit" }
+            { id: "fruit", name: "فواكه موسمية", group: "فواكه", type: "fruit", art: "fruit" }
         ];
 
         const PRESETS = {
             breakfast_classic: ["labneh", "tomato_cuc", "bread", "oil"],
             lunch_balanced: ["chicken", "salad", "grain", "oil"],
-            snack_calm: ["fruit", "nuts"]
+            snack_fruit: ["fruit"],
+            snack_nuts: ["nuts"],
+            snack_fruit_nuts: ["fruit", "nuts"]
         };
 
+        let mealMode = "main";
         let selectedPlateIds = ["labneh", "tomato_cuc", "bread"];
         let completedChallenges = 0;
 
-        const CARDS_DATA = [
-            {
-                situation: "رجعتِ عالبيت بعد يوم طويل ومضغوط، وحسّيتي بدك تاكلي مع إنك تغديتي من ساعتين.. شو بتعملي؟",
-                options: [
-                    { text: "ألوم حالي وأحكي أنا ما عندي إرادة", ok: false, msg: "خلينا نعدّل هالفكرة بلطف: الشعور بالضغط والرغبة بالأكل شغلة طبيعية، واللوم ما بيساعد؛ الأفضل نسأل حالنا: شو محتاجه هسا؟ راحة، مي، ولا لقمة خفيفة بهدوء؟" },
-                    { text: "آخد نفس عميق وأشوف إذا جوعانة ولا متوترة أو تعبانة", ok: true, msg: "خطوة واعية وحلوة! التمييز بين الجوع الجسدي والتعب أو التوتر بخلينا نختار صح بدون إحساس بالذنب." },
-                    { text: "أحرم حالي تماماً طول اليوم كعقاب", ok: false, msg: "خلينا نعدّلها: الحرمان والعقاب غالباً بيزيد التوتر وبيرجعنا ننجذب للأكل بقوة أكثر؛ اللطف مع الجسم أريح وأدوم." }
-                ]
-            },
-            {
-                situation: "شفتي صور أكل ومقارنات على السوشيال ميديا وحسّيتي بعدم رضا عن أكلك اليومي.. شو الخطوة الأقرب للوعي؟",
-                options: [
-                    { text: "أقارن يومي كله بيوم شخص ثاني على السوشيال ميديا", ok: false, msg: "خلينا نعدّلها: السوشيال ميديا بتعرض لقطات مختارة ومش كل الصورة؛ جسمك واحتياجاتك ويومك إلك لحالك." },
-                    { text: "أركّز على كيف وجبتي بتشبّعني وبتناسب يومي أنا", ok: true, msg: "ممتاز! الوجبة الناجحة هي اللي بتناسب احتياجك ووقتك وإيقاعك، مش اللي بتشبه صور غيرك." }
-                ]
-            },
-            {
-                situation: "أكلتي لقمة حلو أو شوكولاتة عادي ضمن يومك.. كيف بتتعاملي مع الموقف؟",
-                options: [
-                    { text: "بستمتع فيها باعتدال وبكمل يومي بشكل طبيعي", ok: true, msg: "هيك المرونة الحقيقية! ما في أكل ممنوع يخرّب اليوم كله، وما في داعي لأي ذنب." },
-                    { text: "بحكي خلص خرب الدايت اليوم وباكل بدون حدود", ok: false, msg: "خلينا نعدّل فكرة «الكل أو لا شيء»: لقمة وحدة ما بتخرب مسارك، وبإمكانك ترجعي لروتينك المريح من الوجبة الجاية." }
-                ]
+        function setMealMode(mode) {
+            mealMode = mode;
+            document.getElementById("modeMainBtn").classList.toggle("active", mode === "main");
+            document.getElementById("modeSnackBtn").classList.toggle("active", mode === "snack");
+            document.getElementById("plateFeedback").classList.remove("show");
+
+            const presetBar = document.getElementById("presetBar");
+            if (mode === "snack") {
+                presetBar.innerHTML = `
+                    <button type="button" class="preset-btn" onclick="loadPreset('snack_fruit')">سناك فواكه لحالها</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('snack_nuts')">سناك مكسرات لحالها</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('snack_fruit_nuts')">سناك فواكه + مكسرات</button>
+                    <button type="button" class="preset-btn" onclick="clearPlate()">سناك فارغ</button>
+                `;
+                selectedPlateIds = ["fruit"];
+            } else {
+                presetBar.innerHTML = `
+                    <button type="button" class="preset-btn" onclick="loadPreset('breakfast_classic')">وجبة جاهزة: فطور لبنة وزيت</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('lunch_balanced')">وجبة جاهزة: غداء دجاج وسلطة</button>
+                    <button type="button" class="preset-btn" onclick="clearPlate()">صحن جديد فارغ</button>
+                `;
+                selectedPlateIds = ["labneh", "tomato_cuc", "bread"];
             }
-        ];
+            renderIngredients();
+            renderPlate();
+        }
 
-        let cardIdx = 0;
-
-        const DICE_PROMPTS = [
-            { q: "طلع لك رقم 1: لما تحسي بالملل بالبيت، شو أول خيار بيجي ببالك؟", opts: ["أدور عشي أتسلى فيه وأنا مش جوعانة", "أشوف شو بدي فعلاً: نشاط خفيف، مي، ولا أرتاح؟"] },
-            { q: "طلع لك رقم 2: كيف بتعرفي إنك شبعتِ شبع مريح؟", opts: ["لما أوقف قبل ما أحس بثقل أو انزعاج", "لما يخلص الصحن قدامي حتى لو شبعت"] },
-            { q: "طلع لك رقم 3: وقت العزومات أو الطلعات، شو أنسب تفكير؟", opts: ["أستمتع بوقتي وأختار باعتدال بلا حرمان", "أمتنع تماماً وأحس إني محرومة"] },
-            { q: "طلع لك رقم 4: إذا فوتي وجبة الصبح، شو التصرف الألطف؟", opts: ["أرجع آكل باعتدال بدون تعويض قاسي", "أعاقب حالي وأمنع حالي من الأكل"] },
-            { q: "طلع لك رقم 5: شو الجملة اللي بتحبي تسمعيها وقت التوتر؟", opts: ["خدي وقتك، خطوة صغيرة بتكفي", "لازم تكوني مثالية بكل شيء"] },
-            { q: "طلع لك رقم 6: كيف بتتعاملي مع رغبة مفاجئة بالأكل بالليل؟", opts: ["بقيّم جوعي من 1 لـ 10 وبختار خيار لطيف أو بآجلها", "بهاجم المطبخ وبأنّب حالي بعدها"] }
-        ];
-
-        const WHEEL_CHALLENGES = [
-            { q: "تحدي العجلة: اختاري عادة صغيرة تريّحك هذا الأسبوع", opts: ["أشرب مي بانتظام حد مكتبي أو شنطتي", "أحط جدول قاسي وصعب ألتزم فيه"] },
-            { q: "تحدي العجلة: كيف بتتعاملي مع يوم أكلتِ فيه أكثر من المعتاد؟", opts: ["بتقبّل اليوم بهدوء وبكمل طبيعي بكرا", "ببدأ حرمان قاسي لتعويض اليوم"] },
-            { q: "تحدي العجلة: وقت الأكل، شو الأفضل تعملي؟", opts: ["أكل ببطء وانتباه بدون تشتيت مستمر", "أكل بسرعة وأنا متوترة ومش منتبهة"] },
-            { q: "تحدي العجلة: شو رأيك بجملة «الأكل مش مكافأة ولا عقوبة»؟", opts: ["صح جداً، الأكل تغذية ومتعة متوازنة", "لا، لازم أعاقب حالي بالأكل أو بدونه"] }
-        ];
-
-        const WORLDS_INFO = {
-            emotions: {
-                title: "عالم المشاعر والأكل",
-                subtitle: "نفهم إشارات جسمنا ومشاعرنا بدون لوم ولا حكم؛ وكل لعبة فيها تعديل لطيف بالعامية.",
-                games: [
-                    { name: "بطاقات المواقف", gameKey: "cards", desc: "مواقف يومية مع تعديل ودّي بالعامية لما يكون الخيار محتاج نظرة ثانية." },
-                    { name: "نرد المشاعر", gameKey: "dice", desc: "ارمي النرد وجاوبي على أسئلة المشاعر والجوع مع تعديل داعم." },
-                    { name: "عجلة الخيارات", gameKey: "wheel", desc: "أديري العجلة وجرّبي اختيارات يومية مرنة." }
-                ]
-            },
-            flexible: {
-                title: "عالم الغذاء المرن والواعي",
-                subtitle: "وجبات جاهزة وتركيب وتعديل للصحن بدون حرمان ولا تعقيد.",
-                games: [
-                    { name: "تركيب الطبق", gameKey: "plate", desc: "اختاري وجبة جاهزة أو ركّبي صحنك وعدّليه باللهجة العامية." },
-                    { name: "عجلة الخيارات", gameKey: "wheel", desc: "تحديات خيارات يومية وتوازن مريح." },
-                    { name: "بطاقات المواقف", gameKey: "cards", desc: "مواقف أكل ومرونة مع توضيح لطيف." }
-                ]
-            },
-            bodyimage: {
-                title: "عالم صورة الجسم وتقبّل الذات",
-                subtitle: "مساحة بتدعم تقبّل جسمك وتخفف مقارنات السوشيال ميديا.",
-                games: [
-                    { name: "بطاقات المواقف", gameKey: "cards", desc: "التعامل مع المقارنات والضغوط اليومية بهدوء." },
-                    { name: "نرد المشاعر", gameKey: "dice", desc: "تأملات وتعديلات لطيفة لتعزيز الوعي واللطف مع الذات." }
-                ]
-            },
-            habits: {
-                title: "عالم التوازن والعادات",
-                subtitle: "عادات صغيرة ومريحة بتكبر معك خطوة بخطوة.",
-                games: [
-                    { name: "عجلة الخيارات", gameKey: "wheel", desc: "اختيار عادات صغيرة وقابلة للتطبيق بمرونة." },
-                    { name: "تركيب الطبق", gameKey: "plate", desc: "تطبيق فكرة الوجبة المتوازنة خطوة بخطوة." }
-                ]
-            },
-            adults: {
-                title: "مسار البالغين: فهم الجوع العاطفي والوعي الغذائي (+19 سنة)",
-                subtitle: "مساحة رايقة للبالغين والصبايا نفهم فيها ليش أحياناً بناكل ونحنا مش جوعانين جسدياً، وكيف نعدّلها بدون ذنب.",
-                games: [
-                    { name: "بطاقات الجوع العاطفي والضغط", gameKey: "cards", desc: "مواقف قريبة من ضغوط الحياة اليومية مع تعديل لطيف بالعامية." },
-                    { name: "نرد إشارات الجوع والمشاعر", gameKey: "dice", desc: "اكتشفي الفروقات بين الجوع الجسدي والمشاعر مع تعديل فوري." },
-                    { name: "تركيب الطبق وقت الضغط", gameKey: "plate", desc: "وجبات جاهزة وتركيب مرن لصحنك." }
-                ]
-            }
-        };
+        function loadPreset(key) {
+            selectedPlateIds = [...(PRESETS[key] || [])];
+            document.getElementById("plateFeedback").classList.remove("show");
+            renderIngredients();
+            renderPlate();
+        }
 
         function renderIngredients() {
             const list = document.getElementById("ingredientsList");
@@ -1682,13 +1643,6 @@
                 if (!item) return "";
                 return `<span class="plate-pill-item" onclick="toggleIngredient('${item.id}')">${item.name} ×</span>`;
             }).join("");
-        }
-
-        function loadPreset(key) {
-            selectedPlateIds = [...(PRESETS[key] || [])];
-            document.getElementById("plateFeedback").classList.remove("show");
-            renderIngredients();
-            renderPlate();
         }
 
         function toggleIngredient(id) {
@@ -1729,31 +1683,230 @@
 
             if (selectedPlateIds.length === 0) {
                 box.className = "feedback-box show";
-                title.textContent = "خلينا نبلّش مع بعض 🌱";
-                body.textContent = "الصحن فاضي هسا؛ فيكي تضغطي على وجبة جاهزة فوق أو تختاري مكونات من القائمة.";
+                title.textContent = "لسا الصحن فاضي 🌿";
+                body.textContent = "اختاري وجبة جاهزة أو ضيفي المكوّن أو المكوّنين اللي بيناسبوا يومك وسعراتك.";
+                return;
+            }
+
+            if (mealMode === "snack") {
+                const chosen = INGREDIENTS.filter(x => selectedPlateIds.includes(x.id));
+                const names = chosen.map(x => x.name).join(" + ");
+                box.className = "feedback-box show good";
+                title.textContent = "سناك واقعي ومناسب ليومك ✨";
+                body.textContent = `اخترتِ (${names}). بالسناك ما في داعي أبداً لإضافة بروتين أو سعرات إضافية إذا مش محتاجة أو إذا مخلّصة احتياجك اليومي؛ خيار خفيف ومريح على قد يومك.`;
                 return;
             }
 
             const chosen = INGREDIENTS.filter(x => selectedPlateIds.includes(x.id));
             const hasProtein = chosen.some(x => x.type === "protein");
             const hasVeggie = chosen.some(x => x.type === "veggie");
-            const hasCarbOrFruit = chosen.some(x => x.type === "carb" || x.type === "fruit");
+            const hasCarb = chosen.some(x => x.type === "carb");
 
-            const edits = [];
-            if (!hasProtein) edits.push("نضيف مصدر بروتين (مثل بيض، لبنة، أو دجاج)");
-            if (!hasVeggie) edits.push("نضيف خضار أو سلطة");
-            if (!hasCarbOrFruit) edits.push("نضيف خبز، برغل/رز، أو فواكه للطاقة");
+            const suggestions = [];
+            if (!hasProtein) suggestions.push("مصدر بروتين إذا كان مناسب لاحتياجك");
+            if (!hasVeggie) suggestions.push("خضار أو سلطة إذا متوفرة وحابة تزيديها");
+            if (!hasCarb) suggestions.push("نشويات (خبز أو برغل/رز) إذا كنتِ بحاجة طاقة إضافية");
 
-            if (edits.length === 0) {
+            if (suggestions.length === 0) {
                 box.className = "feedback-box show good";
-                title.textContent = "مرتّب ومتوازن جداً ✨";
-                body.textContent = "صحنك جمع عناصر متنوعة ومريحة بدون حرمان. فيكي تعدّلي أو تعتمدي إنجازك.";
+                title.textContent = "وجبة متكاملة ومريحة ✨";
+                body.textContent = "تشكيلة متنوعة ومناسبة. فيكي تعدّلي أي مكون حسب ذوقك وسعراتك اليومية أو تعتمديها.";
             } else {
                 box.className = "feedback-box show";
-                title.textContent = "بدنا تعديل لطيف على الصحن 💡";
-                body.textContent = `الصحن حلو، وبس لو نعدّل هالنقطة: ${edits.join(" وكمان ")} — جرّبي عدّلي هسا وشوفي النتيجة.`;
+                title.textContent = "ملاحظة مرنة حسب احتياجك 💡";
+                body.textContent = `اختيارك حلو ومرن، وبس إذا كان يناسبك اليوم فيكي تفكري بإضافة: ${suggestions.join("، ")} — من غير أي ضغط أو إجبار.`;
             }
         }
+
+        const CARDS_DATA = [
+            {
+                situation: "رجعتِ عالبيت بعد يوم طويل ومضغوط، وحسّيتي بدك تاكلي مع إنك تغديتي من ساعتين.. شو بتعملي؟",
+                options: [
+                    { text: "ألوم حالي وأحكي أنا ما عندي إرادة", ok: false, msg: "خلينا نعدّل هالفكرة بلطف: الشعور بالضغط والرغبة بالأكل شغلة طبيعية، واللوم ما بيساعد؛ الأفضل نسأل حالنا: شو محتاجه هسا؟ راحة، مي، ولا لقمة خفيفة بهدوء؟" },
+                    { text: "آخد نفس عميق وأشوف إذا جوعانة ولا متوترة أو تعبانة", ok: true, msg: "خطوة واعية وحلوة! التمييز بين الجوع الجسدي والتعب أو التوتر بخلينا نختار صح بدون إحساس بالذنب." },
+                    { text: "أحرم حالي تماماً طول اليوم كعقاب", ok: false, msg: "خلينا نعدّلها: الحرمان والعقاب غالباً بيزيد التوتر وبيرجعنا ننجذب للأكل بقوة أكثر؛ اللطف مع الجسم أريح وأدوم." }
+                ]
+            },
+            {
+                situation: "شفتي صور أكل ومقارنات على السوشيال ميديا وحسّيتي بعدم رضا عن أكلك اليومي.. شو الخطوة الأقرب للوعي؟",
+                options: [
+                    { text: "أقارن يومي كله بيوم شخص ثاني على السوشيال ميديا", ok: false, msg: "خلينا نعدّلها: السوشيال ميديا بتعرض لقطات مختارة ومش كل الصورة؛ جسمك واحتياجاتك ويومك إلك لحالك." },
+                    { text: "أركّز على كيف وجبتي بتشبّعني وبتناسب يومي وسعراتي أنا", ok: true, msg: "ممتاز! الوجبة الناجحة هي اللي بتناسب احتياجك ووقتك وإيقاعك، مش اللي بتشبه صور غيرك." }
+                ]
+            },
+            {
+                situation: "أكلتي لقمة حلو أو شوكولاتة عادي ضمن يومك.. كيف بتتعاملي مع الموقف؟",
+                options: [
+                    { text: "بستمتع فيها باعتدال وبكمل يومي بشكل طبيعي", ok: true, msg: "هيك المرونة الحقيقية! ما في أكل ممنوع يخرّب اليوم كله، وما في داعي لأي ذنب." },
+                    { text: "بحكي خلص خرب الدايت اليوم وباكل بدون حدود", ok: false, msg: "خلينا نعدّل فكرة «الكل أو لا شيء»: لقمة وحدة ما بتخرب مسارك، وبإمكانك ترجعي لروتينك المريح من الوجبة الجاية." }
+                ]
+            },
+            {
+                situation: "السعرات المتبقية لآخر اليوم قليلة، وبدك سناك خفيف.. شو الأفضل؟",
+                options: [
+                    { text: "أختار سناك خفيف مثل حبة فاكهة أو كم حبة مكسرات بدون إجبار لبروتين إضافي", ok: true, msg: "واقعي وذكي جداً! السناك مش لازم يجمع كل المجموعات؛ خيار بسيط يناسب سعراتك وراحتك بيكفي." },
+                    { text: "أضغط على حالي وأضيف أصناف كثيرة حتى لو مش مناسبة ليومي", ok: false, msg: "خلينا نعدّلها: الواقعية والمرونة أهم من تكديس الأصناف لمجرد قاعدة ثابتة." }
+                ]
+            },
+            {
+                situation: "حسّيتي بجوع حقيقي قبل موعد الوجبة بساعة.. شو التصرف المريح؟",
+                options: [
+                    { text: "أستمع لجوعي وأختار لقمة خفيفة أو أقدّم موعد الوجبة باعتدال", ok: true, msg: "استجابة صحية! الجوع إشارة طبيعية من الجسم، وتلبيتها بهدوء بتمنع الجوع الشديد لاحقاً." },
+                    { text: "أتحمل جوع شديد وأعاند حالي لحتى يصير فيّ هبوط وطاقة منخفضة", ok: false, msg: "خلينا نعدّلها: تجاهل الجوع الشديد غالباً بيخلي الأكل بالوجبة اللي بعدها أسرع وأكثر من اللازم." }
+                ]
+            }
+        ];
+
+        let cardIdx = 0;
+
+        /* تصحيح خيارات النرد: الخيار الداعم/المعتدل ok: true، والخيار العقابي/الحرمان ok: false */
+        const DICE_PROMPTS = [
+            {
+                q: "رقم 1: لما تحسي بالملل بالبيت، شو أول خيار بيجي ببالك؟",
+                opts: [
+                    { text: "أدور عشي أتسلى فيه وأنا مش جوعانة", ok: false },
+                    { text: "أشوف شو بدي فعلاً: نشاط خفيف، مي، ولا أرتاح؟", ok: true },
+                    { text: "أطلع أتمشى شوي أو أعمل شغلة بحبها", ok: true }
+                ]
+            },
+            {
+                q: "رقم 2: كيف بتعرفي إنك شبعتِ شبع مريح؟",
+                opts: [
+                    { text: "لما أوقف قبل ما أحس بثقل أو انزعاج", ok: true },
+                    { text: "لما يخلص الصحن قدامي حتى لو شبعت", ok: false },
+                    { text: "لما أراقب إشارات جسمي بهدوء أثناء الأكل", ok: true }
+                ]
+            },
+            {
+                q: "رقم 3: وقت العزومات أو الطلعات، شو أنسب تفكير؟",
+                opts: [
+                    { text: "أستمتع بوقتي وأختار باعتدال بلا حرمان", ok: true },
+                    { text: "أمتنع تماماً وأحس إني محرومة", ok: false },
+                    { text: "أختار اللي بحبه بوعي وأوازن باقي يومي براحة", ok: true }
+                ]
+            },
+            {
+                q: "رقم 4: إذا فوتت وجبة الصباح، شو التصرف الألطف؟",
+                opts: [
+                    { text: "أرجع آكل باعتدال بدون تعويض قاسي", ok: true },
+                    { text: "أعاقب حالي وأمنع حالي من الأكل", ok: false },
+                    { text: "أبدأ يومي من هسا بوجبة مناسبة لوقتي وسعراتي", ok: true }
+                ]
+            },
+            {
+                q: "رقم 5: شو الجملة اللي بتحبي تسمعيها وقت التوتر؟",
+                opts: [
+                    { text: "خدي وقتك، خطوة صغيرة بتكفي", ok: true },
+                    { text: "لازم تكوني مثالية بكل شيء", ok: false },
+                    { text: "مشاعري مفهومة وما في داعي أضغط على حالي", ok: true }
+                ]
+            },
+            {
+                q: "رقم 6: كيف بتتعاملي مع رغبة مفاجئة بالأكل بالليل؟",
+                opts: [
+                    { text: "بقيّم جوعي وسعراتي وبختار خيار لطيف أو بآجلها", ok: true },
+                    { text: "بهاجم المطبخ وبأنّب حالي بعدها", ok: false },
+                    { text: "بشرب مي أو شاي أعشاب وبشوف إذا فعلاً جوعانة", ok: true }
+                ]
+            }
+        ];
+
+        const WHEEL_CHALLENGES = [
+            {
+                q: "تحدي العجلة 1: اختاري عادة صغيرة تريّحك هذا الأسبوع",
+                opts: [
+                    { text: "أشرب مي بانتظام حد مكتبي أو شنطتي", ok: true },
+                    { text: "أحط جدول قاسي وصعب ألتزم فيه", ok: false },
+                    { text: "أضيف خضار أو فاكهة بالطريقة اللي بتناسبني", ok: true }
+                ]
+            },
+            {
+                q: "تحدي العجلة 2: كيف بتتعاملي مع يوم أكلتِ فيه أكثر من المعتاد؟",
+                opts: [
+                    { text: "بتقبّل اليوم بهدوء وبكمل طبيعي بكرا", ok: true },
+                    { text: "ببدأ حرمان قاسي لتعويض اليوم", ok: false },
+                    { text: "بعتبره يوم عادي ضمن رحلة طويلة", ok: true }
+                ]
+            },
+            {
+                q: "تحدي العجلة 3: وقت الأكل، شو الأفضل تعملي؟",
+                opts: [
+                    { text: "أكل ببطء وانتباه قد ما بقدر", ok: true },
+                    { text: "أكل بسرعة وأنا متوترة ومش منتبهة", ok: false },
+                    { text: "أختار وجبة بتشبعني وبتناسب سعراتي", ok: true }
+                ]
+            },
+            {
+                q: "تحدي العجلة 4: شو رأيك بجملة «الأكل مش مكافأة ولا عقوبة»؟",
+                opts: [
+                    { text: "صح جداً، الأكل تغذية ومتعة متوازنة", ok: true },
+                    { text: "لا، لازم أعاقب حالي بالأكل أو بدونه", ok: false },
+                    { text: "موافقة، والأكل جزء طبيعي ومريح من حياتنا", ok: true }
+                ]
+            },
+            {
+                q: "تحدي العجلة 5: لو كان بدك سناك خفيف هسا، شو أنسب خيار؟",
+                opts: [
+                    { text: "فواكه أو مكسرات حسب سعراتي وشهيتي", ok: true },
+                    { text: "أجبر حالي أضيف أصناف مش لازمتني", ok: false },
+                    { text: "خيار بسيط يريحني بدون أي تعقيد", ok: true }
+                ]
+            },
+            {
+                q: "تحدي العجلة 6: كيف بتتعاملي مع تعب نهاية الأسبوع؟",
+                opts: [
+                    { text: "أرتاح وأفصل بدون لوم أو ذنب", ok: true },
+                    { text: "أضغط حالي أكتر لأعوّض اللي راح", ok: false },
+                    { text: "أوازن بين الراحة والروتين المريح", ok: true }
+                ]
+            }
+        ];
+
+        const WORLDS_INFO = {
+            emotions: {
+                title: "عالم المشاعر والأكل",
+                subtitle: "نفهم إشارات جسمنا ومشاعرنا بدون لوم ولا حكم؛ وكل لعبة فيها تعديل لطيف بالعامية.",
+                games: [
+                    { name: "بطاقات المواقف", gameKey: "cards", desc: "مواقف يومية مع تعديل ودّي بالعامية لما يكون الخيار محتاج نظرة ثانية." },
+                    { name: "نرد المشاعر", gameKey: "dice", desc: "ارمي النرد وجاوبي على أسئلة المشاعر والجوع مع تعديل داعم." },
+                    { name: "عجلة الخيارات", gameKey: "wheel", desc: "أديري العجلة وجرّبي اختيارات يومية مرنة." }
+                ]
+            },
+            flexible: {
+                title: "عالم الغذاء المرن والواعي",
+                subtitle: "وجبات وسناك واقعي وتركيب وتعديل للصحن بدون حرمان ولا تعقيد.",
+                games: [
+                    { name: "تركيب الطبق", gameKey: "plate", desc: "وجبات رئيسية وسناك واقعي (مثل فواكه أو مكسرات) بلا إجبار بروتين أو سعرات إضافية." },
+                    { name: "عجلة الخيارات", gameKey: "wheel", desc: "تحديات خيارات يومية وتوازن مريح." },
+                    { name: "بطاقات المواقف", gameKey: "cards", desc: "مواقف أكل ومرونة مع توضيح لطيف." }
+                ]
+            },
+            bodyimage: {
+                title: "عالم صورة الجسم وتقبّل الذات",
+                subtitle: "مساحة بتدعم تقبّل جسمك وتخفف مقارنات السوشيال ميديا.",
+                games: [
+                    { name: "بطاقات المواقف", gameKey: "cards", desc: "التعامل مع المقارنات والضغوط اليومية بهدوء." },
+                    { name: "نرد المشاعر", gameKey: "dice", desc: "تأملات وتعديلات لطيفة لتعزيز الوعي واللطف مع الذات." }
+                ]
+            },
+            habits: {
+                title: "عالم التوازن والعادات",
+                subtitle: "عادات صغيرة ومريحة بتكبر معك خطوة بخطوة.",
+                games: [
+                    { name: "عجلة الخيارات", gameKey: "wheel", desc: "اختيار عادات صغيرة وقابلة للتطبيق بمرونة." },
+                    { name: "تركيب الطبق", gameKey: "plate", desc: "تطبيق فكرة الوجبة أو السناك المتوازن خطوة بخطوة." }
+                ]
+            },
+            adults: {
+                title: "مسار البالغين: فهم الجوع العاطفي والوعي الغذائي (+19 سنة)",
+                subtitle: "مساحة رايقة للبالغين والصبايا نفهم فيها ليش أحياناً بناكل ونحنا مش جوعانين جسدياً، وكيف نعدّلها بدون ذنب.",
+                games: [
+                    { name: "بطاقات الجوع العاطفي والضغط", gameKey: "cards", desc: "مواقف قريبة من ضغوط الحياة اليومية مع تعديل لطيف بالعامية." },
+                    { name: "نرد إشارات الجوع والمشاعر", gameKey: "dice", desc: "اكتشفي الفروقات بين الجوع الجسدي والمشاعر مع تعديل فوري." },
+                    { name: "تركيب الطبق وقت الضغط", gameKey: "plate", desc: "وجبات وسناك واقعي يناسب سعراتك وحالتك." }
+                ]
+            }
+        };
 
         function renderCard() {
             const c = CARDS_DATA[cardIdx];
@@ -1792,20 +1945,19 @@
                 document.getElementById("dicePromptArea").style.display = "block";
                 document.getElementById("diceFeedback").classList.remove("show");
                 document.getElementById("dicePromptText").textContent = p.q;
-                document.getElementById("diceChoices").innerHTML = `
-                    <button type="button" class="choice-option-btn" onclick="replyDice(false, '${p.opts[0].replace(/'/g, "")}')">${p.opts[0]}</button>
-                    <button type="button" class="choice-option-btn" onclick="replyDice(true, '${p.opts[1].replace(/'/g, "")}')">${p.opts[1]}</button>
-                `;
+                document.getElementById("diceChoices").innerHTML = p.opts.map(o => `
+                    <button type="button" class="choice-option-btn" onclick="replyDice(${o.ok}, '${o.text.replace(/'/g, "")}')">${o.text}</button>
+                `).join("");
             }, 260);
         }
 
         function replyDice(isGood, label) {
             const fb = document.getElementById("diceFeedback");
             fb.className = isGood ? "feedback-box show good" : "feedback-box show";
-            document.getElementById("diceFeedbackTitle").textContent = isGood ? "خطوة رايقة وواعية ✨" : "بدنا تعديل لطيف هون 💡";
+            document.getElementById("diceFeedbackTitle").textContent = isGood ? "اختيار صحيح وداعم ✨" : "بدنا تعديل لطيف هون 💡";
             document.getElementById("diceFeedbackBody").textContent = isGood
-                ? `حلو كثير إنك اخترتي: «${label}». هالانتباه البسيط بيساعدك تفهمي حالك أكتر.`
-                : `خيارك «${label}» شائع جداً، وبس لو نعدّله ونبدأ نسأل حالنا شو محتاجه فعلاً رح يصير أريح بكتير.`;
+                ? `ممتاز! «${label}» هو التصرف الألطف والأكثر توازناً؛ العودة بهدوء بدون عقاب أو حرمان بتريّح الجسم وبتحمي المسار.`
+                : `خيار «${label}» بيحمّلنا ضغط أو حرمان زيادة؛ الألطف نرجع نتعامل مع الموقف بهدوء ومرونة من غير عقاب.`;
         }
 
         let wheelDeg = 0;
@@ -1816,10 +1968,9 @@
             document.getElementById("wheelChallengeArea").style.display = "block";
             document.getElementById("wheelFeedback").classList.remove("show");
             document.getElementById("wheelChallengeText").textContent = item.q;
-            document.getElementById("wheelChoices").innerHTML = `
-                <button type="button" class="choice-option-btn" onclick="replyWheel(true, '${item.opts[0].replace(/'/g, "")}')">${item.opts[0]}</button>
-                <button type="button" class="choice-option-btn" onclick="replyWheel(false, '${item.opts[1].replace(/'/g, "")}')">${item.opts[1]}</button>
-            `;
+            document.getElementById("wheelChoices").innerHTML = item.opts.map(o => `
+                <button type="button" class="choice-option-btn" onclick="replyWheel(${o.ok}, '${o.text.replace(/'/g, "")}')">${o.text}</button>
+            `).join("");
         }
 
         function replyWheel(isGood, label) {
@@ -1827,7 +1978,7 @@
             fb.className = isGood ? "feedback-box show good" : "feedback-box show";
             document.getElementById("wheelFeedbackTitle").textContent = isGood ? "اختيار ممتاز ومستدام 🌿" : "خلينا نعدّله ليكون أسهل عليكِ 💡";
             document.getElementById("wheelFeedbackBody").textContent = isGood
-                ? `«${label}» عادة واقعية وبتناسب يومك بدون أي ضغط.`
+                ? `«${label}» عادة واقعية وبتناسب يومك وسعراتك بدون أي ضغط.`
                 : `«${label}» ممكن يتعبك بسرعة؛ بنعدّله لخطوة أخف ومريحة أكتر.`;
         }
 
@@ -1847,7 +1998,7 @@
 
         function openGame(key) {
             switchView("game-" + key);
-            if (key === "plate") { renderIngredients(); renderPlate(); }
+            if (key === "plate") { setMealMode(mealMode); }
             if (key === "cards") { renderCard(); }
         }
 
@@ -1918,8 +2069,7 @@
             document.getElementById("noticeModal").classList.remove("show");
         }
 
-        renderIngredients();
-        renderPlate();
+        setMealMode("main");
         renderCard();
     </script>
 </body>
