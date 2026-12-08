@@ -3,462 +3,367 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8faf7">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f1e9">
 <title>MNT Mind & Food Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
- --green:#789783;
- --deep:#426b56;
- --light:#edf4ee;
- --pink:#e9a5b7;
- --softpink:#fff0f4;
- --cream:#faf9f5;
- --ink:#34483d;
- --muted:#7b8b80;
- --white:#fff;
- --shadow:0 8px 28px rgba(63,94,73,.09);
+ --sage:#788c6c;--dark:#455b40;--pink:#d994a5;
+ --blush:#f8e8eb;--cream:#faf6ef;--ink:#39483a;
+ --shadow:0 14px 35px #53634b20;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--cream);color:var(--ink);
- font-family:Arial,Tahoma,sans-serif;line-height:1.7;
-}
-button,select,textarea{font:inherit}
-button{cursor:pointer}
-header{
- background:linear-gradient(135deg,#edf5ee,#fff0f4);
- padding:27px 18px 25px;text-align:center;
- border-radius:0 0 30px 30px;
-}
-.logo{
- font-size:37px;font-weight:900;letter-spacing:3px;
- color:var(--deep);
-}
-.logo span{color:var(--pink)}
-.brandline{font-size:12px;color:var(--muted);letter-spacing:1px}
-header h1{font-size:23px;margin:8px 0 3px}
-header p{margin:0;color:#718477;font-size:14px}
-main{max-width:950px;margin:auto;padding:18px 15px 45px}
-.panel{
- background:white;border-radius:22px;padding:18px;
- margin-bottom:17px;box-shadow:var(--shadow);
-}
-.section-title{font-size:19px;margin:0 0 10px}
-.muted{color:var(--muted);font-size:13px}
-select{
- width:100%;padding:13px;border:1px solid #dce8de;
- border-radius:13px;background:white;color:var(--ink);
-}
-.age-note{
- background:var(--light);border-radius:13px;padding:11px;
- margin-top:10px;font-size:13px;color:var(--deep);
-}
-.worlds{
- display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-}
-.world{
- border:1px solid #e9eee9;border-radius:19px;padding:13px 9px;
- text-align:center;background:white;min-height:145px;
+body{margin:0;background:var(--cream);font-family:Tajawal,sans-serif;color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
+#home{max-width:1200px;margin:auto}
+.dashboard{position:relative;width:100%;line-height:0}
+.dashboard img{width:100%;height:auto;display:block}
+.hotspot{
+ position:absolute;border:0;background:transparent;
+ border-radius:22px;cursor:pointer;
  transition:.2s;
 }
-.world:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.world .emoji{font-size:34px}
-.world h3{font-size:14px;margin:5px 0}
-.world p{font-size:11px;color:var(--muted);margin:0}
-.world.active{border:2px solid var(--green);background:#f2f7f2}
-.games{
- display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
+.hotspot:hover{background:#ffffff22;outline:2px solid #ffffff88}
+.hotspot:focus-visible{outline:3px solid var(--pink)}
+/* مواقع الضغط على عناصر الصورة الأصلية */
+.world-balance{left:20%;top:38%;width:19%;height:20%}
+.world-body{left:40%;top:38%;width:19%;height:20%}
+.world-food{left:60%;top:38%;width:19%;height:20%}
+.world-feelings{left:80%;top:38%;width:18%;height:20%}
+.game-cards{left:19%;top:64%;width:19%;height:21%}
+.game-dice{left:39%;top:64%;width:19%;height:21%}
+.game-wheel{left:59%;top:64%;width:19%;height:21%}
+.game-challenge{left:79%;top:64%;width:19%;height:21%}
+@media(max-width:600px){
+ .hotspot{border-radius:10px}
 }
-.game{
- background:white;border:1px solid #e9eee9;border-radius:17px;
- padding:14px;text-align:right;color:var(--ink);
- min-height:112px;transition:.2s;
+.screen{
+ display:none;min-height:100vh;
+ padding:20px;
+ background:
+ radial-gradient(circle at 8% 10%,#e5ebdd 0,transparent 30%),
+ radial-gradient(circle at 90% 90%,#f8e3e8 0,transparent 35%),
+ var(--cream);
+ animation:appear .35s ease;
 }
-.game:hover{border-color:var(--pink);transform:translateY(-2px)}
-.game .emoji{font-size:27px}
-.game strong{display:block;font-size:14px;margin:3px 0}
-.game small{font-size:12px;color:var(--muted)}
-.primary,.secondary,.pinkbtn{
- border:0;border-radius:13px;padding:12px 17px;
- font-weight:bold;width:100%;margin-top:9px;
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:950px;margin:auto}
+.back{
+ border:0;background:#fff;color:var(--dark);
+ border-radius:14px;padding:12px 19px;font-weight:700;
+ box-shadow:var(--shadow)
 }
-.primary{background:var(--deep);color:white}
-.secondary{background:var(--light);color:var(--deep)}
-.pinkbtn{background:var(--softpink);color:#9a586b}
-button:disabled{opacity:.45;cursor:not-allowed}
-.hidden{display:none!important}
-.game-area{
- background:white;border:1px solid #e9eee9;border-radius:22px;
- padding:18px;margin-bottom:17px;box-shadow:var(--shadow);
+.heading{text-align:center;margin:25px 0}
+.heading .emoji{font-size:65px}
+.heading h1{font-size:clamp(27px,5vw,40px);color:var(--dark);margin:8px}
+.heading p{color:#7c8676;line-height:1.8}
+.panel{
+ background:#fffdf9;border:1px solid #eee8df;
+ border-radius:28px;padding:clamp(18px,4vw,40px);
+ box-shadow:var(--shadow);text-align:center;margin:20px 0;
 }
-.game-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.close{
- border:0;background:#f4f5f1;border-radius:50%;
- width:36px;height:36px;font-size:19px;color:var(--ink);
+.primary{
+ border:0;background:var(--dark);color:white;
+ border-radius:15px;padding:14px 26px;font-size:17px;font-weight:700;
 }
-.game-area h2{font-size:20px;margin:8px 0}
-.game-content{text-align:center;padding:12px 2px}
-.big-emoji{font-size:66px;margin:10px}
+.secondary{
+ border:1px solid #dce5d5;background:#f0f4eb;color:var(--dark);
+ border-radius:14px;padding:12px 20px;font-weight:700;
+}
 .dice{
- width:112px;height:112px;margin:15px auto;
- display:grid;place-items:center;background:var(--softpink);
- border:2px solid #f5d5df;border-radius:25px;
- font-size:62px;box-shadow:0 7px 0 #f4dce3;
+ width:175px;height:175px;margin:25px auto;
+ border-radius:35px;background:linear-gradient(145deg,#fff,#e1e9d9);
+ display:grid;place-items:center;font-size:105px;color:var(--dark);
+ box-shadow:inset -8px -8px 18px #81947740,10px 18px 30px #53634b25;
+ transition:transform .9s cubic-bezier(.2,.8,.2,1);
 }
-.dice.roll{animation:roll .65s ease}
-@keyframes roll{
- 0%{transform:rotate(0) scale(1)}
- 35%{transform:rotate(18deg) scale(1.1)}
- 70%{transform:rotate(-15deg) scale(.95)}
- 100%{transform:rotate(0) scale(1)}
+.dice.rolling{transform:rotate(720deg) scale(1.12)}
+.prompt{font-size:22px;line-height:1.9;margin:20px auto;max-width:680px}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px auto;max-width:700px}
+.answer{
+ border:1px solid #e5e9df;background:#f8faf5;color:var(--dark);
+ padding:16px;border-radius:16px;font-size:16px;font-weight:600;
 }
-.prompt{
- background:#f6f8f4;border-radius:17px;padding:17px;
- margin:13px 0;text-align:center;font-size:17px;
-}
-.options{display:grid;gap:9px;margin-top:12px}
-.option{
- background:white;border:1px solid #dce7dd;border-radius:13px;
- padding:12px;text-align:right;color:var(--ink);
-}
-.option.selected{background:var(--light);border:2px solid var(--green)}
+.answer:hover,.answer.chosen{background:var(--blush);border-color:var(--pink)}
 .feedback{
- background:var(--softpink);border-radius:14px;
- padding:13px;margin-top:12px;font-size:14px;
+ display:none;background:var(--blush);color:#965f70;
+ border-radius:17px;padding:17px;margin:18px auto;line-height:1.9;
 }
+.card-stage{perspective:1100px;max-width:550px;margin:25px auto}
+.flip-card{height:330px;position:relative;transform-style:preserve-3d;transition:transform .8s;cursor:pointer}
+.flip-card.flipped{transform:rotateY(180deg)}
+.face{
+ position:absolute;inset:0;backface-visibility:hidden;
+ border-radius:28px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;padding:25px;
+ box-shadow:var(--shadow);text-align:center;
+}
+.front{background:linear-gradient(140deg,#e4ecdc,#f8e5e9);color:var(--dark)}
+.backface{background:#fffdf9;transform:rotateY(180deg);border:2px solid #e5eadf}
+.face .symbol{font-size:75px}
+.face h2{font-size:25px}
+.face p{font-size:19px;line-height:1.9}
 .wheel{
- width:220px;height:220px;border-radius:50%;margin:15px auto;
- border:9px solid white;box-shadow:0 0 0 2px #e9dce0;
- background:conic-gradient(#f7dce5 0 60deg,#e5f0e6 60deg 120deg,
- #f9e9d5 120deg 180deg,#e7e1f3 180deg 240deg,
- #f4e5c9 240deg 300deg,#e5eff0 300deg 360deg);
- display:grid;place-items:center;font-size:48px;
+ width:min(290px,75vw);height:min(290px,75vw);
+ margin:25px auto;border-radius:50%;
+ border:10px solid white;
+ background:conic-gradient(#e4ecdc 0 60deg,#f5dfe5 60deg 120deg,#f4ead8 120deg 180deg,#e4ecdc 180deg 240deg,#f5dfe5 240deg 300deg,#f4ead8 300deg);
+ display:grid;place-items:center;font-size:70px;
+ box-shadow:var(--shadow);transition:transform 2.8s cubic-bezier(.12,.7,.12,1)
 }
-.food-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .food{
- border:1px solid #e5ebe5;border-radius:14px;padding:12px;
- background:white;text-align:center;
+ border:1px solid #e4e9dd;background:#f7f9f3;
+ border-radius:16px;padding:15px 8px;color:var(--dark);font-weight:700;
 }
-.food.chosen{background:var(--light);border:2px solid var(--green)}
-.food span{font-size:27px;display:block}
-.plate{
- min-height:105px;border:2px dashed #cbd9cc;
- border-radius:20px;padding:12px;margin:12px 0;
- background:#f8faf7;
-}
-.notearea{
- width:100%;min-height:100px;padding:12px;
- border:1px solid #dce7dd;border-radius:13px;resize:vertical;
-}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:520px){
- .worlds{grid-template-columns:1fr}
- .world{min-height:auto;display:flex;align-items:center;text-align:right;gap:12px}
- .world .emoji{font-size:30px}
- .games{grid-template-columns:1fr 1fr}
- .game{padding:11px}
- header h1{font-size:20px}
+.food span{display:block;font-size:35px;margin-bottom:7px}
+.food.selected{background:var(--blush);border:2px solid var(--pink)}
+.brand-footer{text-align:center;color:#87917f;padding:28px;line-height:1.8}
+.brand-footer strong{color:var(--dark);display:block;font-size:17px}
+@media(max-width:650px){
+ .answers{grid-template-columns:1fr}
+ .food-grid{grid-template-columns:repeat(2,1fr)}
+ .dice{width:145px;height:145px;font-size:85px}
+ .screen{padding:14px}
 }
 </style>
 </head>
 <body>
 
-<header>
- <div class="logo">M<span>N</span>T</div>
- <div class="brandline">MIND & FOOD GAMES</div>
- <h1>مساحة نتعلم فيها ونكتشف حالنا 🌸</h1>
- <p>نلعب، نفكر، نختار، ونتعلم بدون أحكام 💗</p>
- <div class="brandline" style="margin-top:10px">MNT Clinic · Dt. Raneen Ghanem</div>
-</header>
-
-<main>
- <section class="panel">
-  <h2 class="section-title">🌷 خلينا نجهز جلستنا</h2>
-  <label for="age">اختاري الفئة العمرية</label>
-  <select id="age" onchange="updateAge()">
-   <option value="little">6–9 سنوات · Little Explorers 🌈</option>
-   <option value="smart" selected>10–13 سنة · Smart Choices ✨</option>
-   <option value="mindful">14–18 سنة · Mindful Me 🌿</option>
-  </select>
-  <div class="age-note" id="ageNote">
-   يلا نكتشف ونجرب ونفكر سوا، بطريقة ممتعة 💗
-  </div>
- </section>
-
- <section class="panel">
-  <h2 class="section-title">🧭 اختاري عالمنا اليوم</h2>
-  <div class="worlds">
-   <button class="world active" onclick="showWorld('food',this)">
-    <span class="emoji">🍎</span>
-    <span><h3>عالم الغذاء</h3><p>اختيارات ووجبات وعادات صحية</p></span>
-   </button>
-   <button class="world" onclick="showWorld('feelings',this)">
-    <span class="emoji">💗</span>
-    <span><h3>عالم المشاعر والأكل</h3><p>نفهم علاقتنا بالأكل ومشاعرنا</p></span>
-   </button>
-   <button class="world" onclick="showWorld('self',this)">
-    <span class="emoji">🌿</span>
-    <span><h3>عالم اكتشاف الذات</h3><p>عادات وثقة ووعي يومي</p></span>
-   </button>
-  </div>
- </section>
-
- <section class="panel">
-  <h2 class="section-title" id="gamesTitle">🎮 شو حابة نلعب؟</h2>
-  <div class="games" id="gamesList"></div>
- </section>
-
- <section class="game-area hidden" id="gameArea">
-  <div class="game-head">
-   <div class="muted">MNT · وقت اللعب 🎀</div>
-   <button class="close" onclick="closeGame()">×</button>
-  </div>
-  <div id="gameContent"></div>
- </section>
-
- <section class="panel">
-  <h2 class="section-title">📝 مساحة الأخصائية</h2>
-  <p class="muted">اكتبي ملاحظاتك عن الجلسة أو المهارة اللي اشتغلتوا عليها.</p>
-  <textarea class="notearea" id="notes" placeholder="مثلا: ناقشنا إشارات الجوع والشبع، وجربنا أكثر من طريقة للتعامل مع الموقف..."></textarea>
-  <button class="secondary" onclick="printNotes()">🖨️ طباعة ملخص الجلسة</button>
-  <p class="muted">ملاحظة: الملاحظات في هذا الإصدار تبقى داخل الصفحة الحالية، وما بتنحفظ في قاعدة بيانات.</p>
- </section>
+<main id="home">
+ <div class="dashboard">
+  <img src="mnt-dashboard.png" alt="MNT Mind and Food Games">
+  <button class="hotspot world-balance" aria-label="عالم التوازن" onclick="openScreen('balance')"></button>
+  <button class="hotspot world-body" aria-label="عالم صورة الجسم" onclick="openScreen('body')"></button>
+  <button class="hotspot world-food" aria-label="عالم الغذاء" onclick="openScreen('food')"></button>
+  <button class="hotspot world-feelings" aria-label="عالم المشاعر والأكل" onclick="openScreen('feelings')"></button>
+  <button class="hotspot game-cards" aria-label="بطاقات المواقف" onclick="openScreen('cards')"></button>
+  <button class="hotspot game-dice" aria-label="حجر النرد" onclick="openScreen('dice')"></button>
+  <button class="hotspot game-wheel" aria-label="عجلة الخيارات" onclick="openScreen('wheel')"></button>
+  <button class="hotspot game-challenge" aria-label="تحدي الأسبوع" onclick="openScreen('challenge')"></button>
+ </div>
+ <footer class="brand-footer">
+  <strong>MNT Clinic · أخصائية التغذية العلاجية رنين غانم</strong>
+  © MNT Clinic – All Rights Reserved
+ </footer>
 </main>
 
-<footer>
- MNT Clinic · All Rights Reserved 🌸
-</footer>
+<section class="screen" id="balance">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🌿🥗</div><h1>عالم التوازن</h1><p>نتعلم نختار بوعي، ونبني عادات بتشبه حياتنا.</p></header>
+  <div class="panel">
+   <h2>اختاري تجربتك</h2>
+   <button class="primary" onclick="openScreen('plate')">🍽️ ركّبي طبقك</button>
+   <button class="secondary" onclick="openScreen('challenge')">✨ تحدي اختياراتي</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="body">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🌸</div><h1>عالم صورة الجسم وتقبّل الذات</h1><p>نتعلم نشوف حالنا بلطف ونقدّر أجسامنا.</p></header>
+  <div class="panel"><h2>بطاقة إلك</h2><p class="prompt">احكي عن شغلة بتحبيها بنفسك، بعيدة عن شكلك الخارجي.</p><button class="primary" onclick="openScreen('cards')">اكتشفي البطاقات</button></div>
+ </div>
+</section>
+
+<section class="screen" id="food">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🍎🥑</div><h1>عالم الغذاء والوعي</h1><p>الأكل معرفة وتجربة ومتعة، مش قائمة ممنوعات.</p></header>
+  <div class="panel"><button class="primary" onclick="openScreen('plate')">ابدئي تركيب طبقك</button></div>
+ </div>
+</section>
+
+<section class="screen" id="feelings">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">💗🧠</div><h1>عالم المشاعر والأكل</h1><p>نستكشف علاقتنا بالمشاعر والأكل بدون لوم.</p></header>
+  <div class="panel"><button class="primary" onclick="openScreen('dice')">🎲 ارمي حجر النرد</button><button class="secondary" onclick="openScreen('cards')">🃏 بطاقات المشاعر</button></div>
+ </div>
+</section>
+
+<section class="screen" id="dice">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🎲</div><h1>حجر النرد الكبير</h1><p>ارمي النرد واكتشفي شو مخبيلك.</p></header>
+  <div class="panel">
+   <div class="dice" id="die">⚄</div>
+   <button class="primary" id="roll" onclick="rollDice()">ارمي حجر النرد</button>
+   <h2 id="category">جاهزة؟</h2>
+   <div class="prompt" id="question">اضغطي على النرد لنبدأ المغامرة.</div>
+   <div class="answers" id="options"></div>
+   <div class="feedback" id="response"></div>
+   <p>بتقدري تتخطي أي سؤال. ما في إجابة صح أو غلط لمشاعرك 💗</p>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="cards">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🃏</div><h1>بطاقات اكتشفي نفسك</h1><p>اختاري بطاقة واقلبيها واكتشفي السؤال.</p></header>
+  <div class="panel">
+   <div class="card-stage">
+    <div class="flip-card" id="flip" onclick="flipCard()">
+     <div class="face front"><div class="symbol">🌷</div><h2>بطاقة جديدة</h2><p>اضغطي لقلب البطاقة</p></div>
+     <div class="face backface"><div class="symbol" id="cardIcon">💗</div><h2 id="cardTitle">سؤال إلك</h2><p id="cardText">شو بتحسي؟</p></div>
+    </div>
+   </div>
+   <button class="secondary" onclick="flipCard()">اقلبي البطاقة</button>
+   <button class="primary" onclick="nextCard()">بطاقة جديدة ←</button>
+   <div class="feedback" id="cardNote">خدي وقتك بالتفكير، ما في استعجال 💗</div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="wheel">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🎡</div><h1>عجلة المفاجآت</h1><p>لفّي العجلة واكتشفي تحديك اللطيف.</p></header>
+  <div class="panel">
+   <div class="wheel" id="wheelArt">🌸</div>
+   <button class="primary" onclick="spin()">لفّي العجلة</button>
+   <div class="prompt" id="wheelText">مستعدة للمفاجأة؟</div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="plate">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">🍽️</div><h1>ركّبي طبقك</h1><p>اختاري الأطعمة اللي بتحبي تضيفيها.</p></header>
+  <div class="panel">
+   <div class="food-grid" id="foods">
+    <button class="food" onclick="chooseFood(this,'بيض')"><span>🥚</span>بيض</button>
+    <button class="food" onclick="chooseFood(this,'دجاج')"><span>🍗</span>دجاج</button>
+    <button class="food" onclick="chooseFood(this,'لبنة')"><span>🥣</span>لبنة</button>
+    <button class="food" onclick="chooseFood(this,'خبز')"><span>🍞</span>خبز</button>
+    <button class="food" onclick="chooseFood(this,'أرز')"><span>🍚</span>أرز</button>
+    <button class="food" onclick="chooseFood(this,'بطاطا')"><span>🥔</span>بطاطا</button>
+    <button class="food" onclick="chooseFood(this,'خيار')"><span>🥒</span>خيار</button>
+    <button class="food" onclick="chooseFood(this,'بندورة')"><span>🍅</span>بندورة</button>
+    <button class="food" onclick="chooseFood(this,'تفاح')"><span>🍎</span>تفاح</button>
+    <button class="food" onclick="chooseFood(this,'شوكولاتة')"><span>🍫</span>شوكولاتة</button>
+    <button class="food" onclick="chooseFood(this,'بيتزا')"><span>🍕</span>بيتزا</button>
+    <button class="food" onclick="chooseFood(this,'فشار')"><span>🍿</span>فشار</button>
+   </div>
+   <div class="feedback" id="foodResult" style="display:block">اختياراتك رح تظهر هون 🌷</div>
+   <button class="secondary" onclick="clearFoods()">إعادة الاختيار</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="challenge">
+ <div class="wrap">
+  <button class="back" onclick="goHome()">← الرئيسية</button>
+  <header class="heading"><div class="emoji">✨</div><h1>تحدي الأسبوع</h1><p>عادة صغيرة ممكن تضيف فرق لطيف ليومك.</p></header>
+  <div class="panel">
+   <div class="prompt" id="challengeText">اختاري تحديا جديدا وابدئي بخطوة بسيطة.</div>
+   <button class="primary" onclick="newChallenge()">اعطيني تحدي جديد</button>
+  </div>
+ </div>
+</section>
 
 <script>
-let currentWorld='food';
-let age='smart';
-let selected=[];
-let diceTurn=0;
-let lastPrompt='';
-let wheelIndex=0;
-
-const ageTexts={
- little:'يلا نلعب ونتعلم بألوان وصور ومواقف بسيطة 🌈',
- smart:'يلا نكتشف ونجرب ونفكر سوا، بطريقة ممتعة 💗',
- mindful:'مساحة إلك تفكري وتكتشفي اختياراتك وعاداتك بوعي 🌿'
-};
-
-const games={
- food:[
-  {id:'plate',icon:'🍽️',name:'رتبي طبقك',desc:'اختاري مكونات وجبتك بطريقتك'},
-  {id:'path',icon:'🧩',name:'اختاري طريقك',desc:'مواقف غذائية وقرارات مختلفة'},
-  {id:'wheel',icon:'🎡',name:'عجلة المفاجآت',desc:'كل لفة إلها نشاط جديد'},
-  {id:'foodquiz',icon:'🥑',name:'معلومة ولا إشاعة؟',desc:'اكتشفي أفكارنا عن الأكل'}
- ],
- feelings:[
-  {id:'dice',icon:'🎲',name:'نرد المشاعر والأكل',desc:'كل رمية بتفتح موضوع جديد'},
-  {id:'emotion',icon:'💗',name:'جوعي ولا مشاعري؟',desc:'نستكشف إشارات الجسم والمشاعر'},
-  {id:'path',icon:'🧩',name:'مختبر المواقف',desc:'نجرب قرارات ونشوف نتائجها'},
-  {id:'wheel',icon:'🎡',name:'عجلة المفاجآت',desc:'أسئلة وتحديات لطيفة'}
- ],
- self:[
-  {id:'path',icon:'🌱',name:'خطوة صغيرة',desc:'اختاري عادة تحبي تجربيها'},
-  {id:'dice',icon:'🎲',name:'نرد الاكتشاف',desc:'أسئلة خفيفة عن العادات والوعي'},
-  {id:'wheel',icon:'🎡',name:'عجلة التحديات',desc:'تحديات لطيفة وممتعة'},
-  {id:'emotion',icon:'💗',name:'أنا وجسمي',desc:'نتعلم نحكي مع حالنا بلطف'}
- ]
-};
-
-function updateAge(){
- age=document.getElementById('age').value;
- document.getElementById('ageNote').textContent=ageTexts[age];
+const screens=document.querySelectorAll('.screen');
+function openScreen(id){
+ document.getElementById('home').style.display='none';
+ screens.forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
-function showWorld(world,button){
- currentWorld=world;
- document.querySelectorAll('.world').forEach(x=>x.classList.remove('active'));
- button.classList.add('active');
- const titles={food:'🍎 ألعاب عالم الغذاء',feelings:'💗 ألعاب المشاعر والسلوك الغذائي',self:'🌿 ألعاب اكتشاف الذات والعادات'};
- document.getElementById('gamesTitle').textContent=titles[world];
- renderGames();
- closeGame();
+function goHome(){
+ screens.forEach(s=>s.classList.remove('active'));
+ document.getElementById('home').style.display='block';
+ window.scrollTo(0,0);
 }
-function renderGames(){
- const list=document.getElementById('gamesList');
- list.innerHTML=games[currentWorld].map(g=>
- `<button class="game" onclick="openGame('${g.id}')">
- <span class="emoji">${g.icon}</span><strong>${g.name}</strong><small>${g.desc}</small></button>`
- ).join('');
-}
-function openGame(id){
- const area=document.getElementById('gameArea');
- area.classList.remove('hidden');
- if(id==='dice') drawDice();
- if(id==='wheel') drawWheel();
- if(id==='path') drawPath();
- if(id==='plate') drawPlate();
- if(id==='emotion') drawEmotion();
- if(id==='foodquiz') drawQuiz();
- area.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function closeGame(){
- document.getElementById('gameArea').classList.add('hidden');
- document.getElementById('gameContent').innerHTML='';
-}
-
 const diceCards=[
- {title:'مشاعري والأكل 💗',q:'لما تكوني متضايقة، شو الأشياء اللي ممكن تساعدك تهتمي بحالك؟'},
- {title:'مواقف الطعام 🍽️',q:'لو كنتِ برا البيت وجعتي، شو الخيارات اللي ممكن تناسبك؟'},
- {title:'أفكاري عن الأكل 💭',q:'إذا أكلتي حلو، هل لازم تحسي إنك خربتي يومك؟ ليش؟'},
- {title:'علاقتي بجسمي 🌷',q:'شو إشي بتحبيه بجسمك لأنه بيساعدك تعملي أشياء بتحبيها؟'},
- {title:'تأثير الآخرين 👭',q:'لو حدا علّق على أكلك أو كمية أكلك، كيف ممكن تتعاملي مع الموقف؟'},
- {title:'تحدي لطيف 🎯',q:'اختاري عادة صغيرة ممكن تجربيها هالأسبوع عشان تهتمي بحالك.'}
+ ['مشاعري والأكل 💗','مرات بنكون متضايقين وبنشتهي أكلة بنحبها. صار معك هيك؟',['آه، بصير معي','مرات','مش متأكدة']],
+ ['مواقف الطعام 🍽️','لو كنتِ مع صاحباتك وطلبوا أكلة بتحبيها، شو ممكن تعملي؟',['بشاركهم','بشوف شو بناسبني','بستكشف الخيارات']],
+ ['أفكاري عن الأكل 🧠','لو سمعتي معلومة غذائية جديدة، كيف بتتأكدي منها؟',['بسأل مختص','بدور على مصدر موثوق','بفكر فيها']],
+ ['علاقتي بجسمي 🌸','شو إشي بتحبيه بجسمك لأنه بيساعدك تعملي أشياء بتحبيها؟',['الحركة','القوة','لسه بكتشف']],
+ ['تأثير الآخرين 👭','لو حدا علّق على أكلك، شو ممكن يساعدك؟',['أحكي بهدوء','أتجاهل التعليق','أغير الموضوع']],
+ ['تحدي لطيف ✨','اختاري عادة صغيرة حابة تجربيها هالأسبوع.',['أجرب وصفة جديدة','أضيف تنوع لوجباتي','أنتبه لإشارات جسمي']]
 ];
-function drawDice(){
- document.getElementById('gameContent').innerHTML=`
- <h2>🎲 نرد المشاعر والأكل</h2>
- <p class="muted">كل رمية بتفتح باب لحوار جديد. وممكن نلعب بالتناوب سوا 💗</p>
- <div class="dice" id="diceFace">🎲</div>
- <button class="primary" onclick="rollDice()">يلا نرمي النرد</button>
- <div id="diceResult"></div>`;
-}
 function rollDice(){
- const face=document.getElementById('diceFace');
- face.classList.remove('roll');void face.offsetWidth;face.classList.add('roll');
- const n=Math.floor(Math.random()*6);
- face.textContent=['1','2','3','4','5','6'][n];
- const c=diceCards[n];
- const turn=diceTurn%2===0?'دورك إنتِ 🌸':'هالمرة دوري أنا معك 💗';
- diceTurn++;
- document.getElementById('diceResult').innerHTML=`
- <div class="prompt"><strong>${c.title}</strong><br>${c.q}</div>
- <div class="feedback">${turn}<br>خدي وقتك بالتفكير، وممكن كمان تختاري تتخطي السؤال 🌷</div>
- <button class="secondary" onclick="rollDice()">رمية جديدة 🎲</button>`;
+ const b=document.getElementById('roll'),d=document.getElementById('die');
+ b.disabled=true;d.classList.remove('rolling');void d.offsetWidth;d.classList.add('rolling');
+ document.getElementById('question').textContent='النرد عم يلف… 🎲';
+ document.getElementById('options').innerHTML='';
+ document.getElementById('response').style.display='none';
+ setTimeout(()=>{
+  const n=Math.floor(Math.random()*6),item=diceCards[n];
+  d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][n];
+  document.getElementById('category').textContent=item[0];
+  document.getElementById('question').textContent=item[1];
+  document.getElementById('options').innerHTML=item[2].map(x=>`<button class="answer" onclick="pickAnswer(this)">${x}</button>`).join('');
+  b.disabled=false;
+ },900);
 }
-const wheelTasks=[
- 'احكي عن وجبة بتحبيها وبتذكرك بوقت حلو 🍓',
- 'اختاري عادة صحية صغيرة بتحبي تجربيها 🌱',
- 'احكيلي عن موقف خلاكي تحتاري شو تختاري تاكلي 🍽️',
- 'اذكري إشي بتحبيه بجسمك لأنه بيساعدك بالحياة 💗',
- 'اختاري أكلة جديدة حابة تجربيها 😋',
- 'خلينا نفكر بحل لطيف لموقف غذائي صعب 🧩'
+function pickAnswer(el){
+ document.querySelectorAll('#options .answer').forEach(x=>x.classList.remove('chosen'));
+ el.classList.add('chosen');
+ const msgs=['حلو إنك شاركتينا تفكيرك 💗','كل شخص إله تجربته الخاصة 🌸','حتى لو مش متأكدة، عادي جدا ✨'];
+ const r=document.getElementById('response');
+ r.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+ r.style.display='block';
+}
+const cards=[
+ ['💗','مشاعري','لما تكوني متضايقة، شو الأشياء اللي ممكن تريحك؟'],
+ ['🥗','اختياراتي','شو أكلة بتحسي إنها بتعطيكي طاقة وبتحبي طعمها؟'],
+ ['🌷','صورتي عن نفسي','شو صفة بتحبيها بنفسك بعيدة عن الشكل؟'],
+ ['🍫','الاستمتاع بالأكل','شو أكلة بتربطك بذكرى حلوة؟'],
+ ['🧠','أفكاري','كيف بتتأكدي من صحة المعلومة الغذائية؟'],
+ ['✨','تغيير صغير','شو عادة بسيطة حابة تضيفيها ليومك؟']
 ];
-function drawWheel(){
- document.getElementById('gameContent').innerHTML=`
- <h2>🎡 عجلة المفاجآت</h2>
- <p class="muted">لفّي العجلة واكتشفي شو مخبيلك الدور</p>
- <div class="wheel" id="wheelFace">🌸</div>
- <button class="primary" onclick="spinWheel()">لفّي العجلة</button>
- <div id="wheelResult"></div>`;
+let cardIndex=0;
+function renderCard(){
+ const c=cards[cardIndex%cards.length];
+ document.getElementById('cardIcon').textContent=c[0];
+ document.getElementById('cardTitle').textContent=c[1];
+ document.getElementById('cardText').textContent=c[2];
+ document.getElementById('flip').classList.remove('flipped');
+ document.getElementById('cardNote').style.display='none';
 }
-function spinWheel(){
- wheelIndex=Math.floor(Math.random()*wheelTasks.length);
- document.getElementById('wheelFace').textContent='✨';
- document.getElementById('wheelResult').innerHTML=`
- <div class="prompt">${wheelTasks[wheelIndex]}</div>
- <button class="secondary" onclick="spinWheel()">مفاجأة ثانية 🎡</button>`;
+function flipCard(){
+ document.getElementById('flip').classList.toggle('flipped');
+ document.getElementById('cardNote').style.display='block';
 }
-const pathOptions=[
- {q:'صاحبتك جابت معها شوكولاتة، وإنتِ كمان نفسك فيها. شو ممكن تعملي؟',a:['آكل إذا حابة، وبستمتع فيها','أفكر إذا أنا جوعانة أو بس نفسي أتذوق','أختار اللي بناسبني بهاللحظة']},
- {q:'أكلتي وجبة سريعة مع صاحباتك، وبعدها حسيتي بالذنب. شو ممكن يساعدك؟',a:['أكمل يومي بشكل طبيعي ومتوازن','أذكر حالي إن وجبة واحدة ما بتحدد صحتي','أفكر شو تعلمت من التجربة بدون لوم']},
- {q:'عندك يوم طويل بالمدرسة وبدك تجهزي أكلك. شو ممكن يساعدك؟',a:['أجهز وجبة أو سناك من قبل','أفكر بخيارات متوفرة بالمقصف','أختار حسب وقتي واحتياجي']},
- {q:'حدا حكى لك إنك لازم تمنعي حالك من الحلويات. شو رأيك؟',a:['الأكل مش لازم يكون مبني على المنع','التوازن أهم من الحرمان','ممكن أتعلم أسمع لاحتياجي بدون تأنيب']}
+function nextCard(){cardIndex++;renderCard()}
+const challenges=[
+ 'جربي وصفة جديدة بتحبيها 🌷',
+ 'اختاري وجبة وشاركي تحضيرها مع شخص بتحبيه 💗',
+ 'لاحظي كيف بتحسي قبل وبعد وجبتك بدون أحكام 🌿',
+ 'اكتشفي فاكهة أو خضار جديدة 🍎',
+ 'خدي استراحة لطيفة خلال يومك ☀️'
 ];
-function drawPath(){
- document.getElementById('gameContent').innerHTML=`
- <h2>🧩 مختبر المواقف</h2>
- <p class="muted">اختاري موقف، وجربي تفكري بأكثر من طريقة للتعامل معه.</p>
- <div id="pathQuestion" class="prompt">اضغطي لنبدأ بموقف جديد 🌸</div>
- <div id="pathOptions" class="options"></div>
- <div id="pathFeedback"></div>
- <button class="primary" onclick="newPath()">موقف جديد</button>`;
- newPath();
+let rotation=0;
+function spin(){
+ rotation+=1440+Math.random()*360;
+ document.getElementById('wheelArt').style.transform=`rotate(${rotation}deg)`;
+ document.getElementById('wheelText').textContent='العجلة عم تختارلك…';
+ setTimeout(()=>document.getElementById('wheelText').textContent=challenges[Math.floor(Math.random()*challenges.length)],2800);
 }
-function newPath(){
- const p=pathOptions[Math.floor(Math.random()*pathOptions.length)];
- document.getElementById('pathQuestion').textContent=p.q;
- document.getElementById('pathOptions').innerHTML=p.a.map((a,i)=>
- `<button class="option" onclick="choosePath(this,'${a.replace(/'/g,"\\'")}')">${a}</button>`
- ).join('');
- document.getElementById('pathFeedback').innerHTML='';
+let selectedFoods=[];
+function chooseFood(el,name){
+ el.classList.toggle('selected');
+ if(selectedFoods.includes(name))selectedFoods=selectedFoods.filter(x=>x!==name);
+ else selectedFoods.push(name);
+ document.getElementById('foodResult').textContent=selectedFoods.length?'اختياراتك: '+selectedFoods.join('، ')+' 🌷':'اختياراتك رح تظهر هون 🌷';
 }
-function choosePath(btn,answer){
- document.querySelectorAll('#pathOptions .option').forEach(x=>x.classList.remove('selected'));
- btn.classList.add('selected');
- document.getElementById('pathFeedback').innerHTML=
- `<div class="feedback">حلو إنك فكرتي بهالخيار 💗<br>برأيك، شو ممكن تكون نتيجة هالتصرف؟ وهل في طريقة ثانية ممكن نجرب نفكر فيها؟</div>`;
+function clearFoods(){
+ selectedFoods=[];
+ document.querySelectorAll('.food').forEach(x=>x.classList.remove('selected'));
+ document.getElementById('foodResult').textContent='اختياراتك رح تظهر هون 🌷';
 }
-const foods=[
- ['🥚','بيض'],['🧀','جبنة'],['🥙','خبز'],['🥑','أفوكادو'],
- ['🍅','بندورة'],['🥒','خيار'],['🍎','تفاح'],['🍌','موز'],
- ['🥣','لبن'],['🧆','حمص'],['🍗','دجاج'],['🥔','بطاطا'],
- ['🍚','أرز'],['🍝','معكرونة'],['🥜','مكسرات'],['🍫','شوكولاتة']
-];
-function drawPlate(){
- selected=[];
- document.getElementById('gameContent').innerHTML=`
- <h2>🍽️ رتبي طبقك</h2>
- <p class="muted">اختاري مكونات بتحبيها، واعملي وجبة بتناسب الموقف. ما في طبق واحد مثالي 💗</p>
- <div class="plate" id="plate">اختياراتك رح تظهر هون 🌸</div>
- <div class="food-grid" id="foodGrid"></div>
- <button class="secondary" onclick="selected=[];drawPlate()">ابدئي من جديد</button>`;
- document.getElementById('foodGrid').innerHTML=foods.map((f,i)=>
- `<button class="food" id="food${i}" onclick="toggleFood(${i})"><span>${f[0]}</span>${f[1]}</button>`
- ).join('');
+function newChallenge(){
+ document.getElementById('challengeText').textContent=challenges[Math.floor(Math.random()*challenges.length)];
 }
-function toggleFood(i){
- const index=selected.indexOf(i);
- if(index>-1)selected.splice(index,1);else selected.push(i);
- document.getElementById('food'+i).classList.toggle('chosen');
- document.getElementById('plate').textContent=selected.length?
- selected.map(i=>foods[i][0]+' '+foods[i][1]).join(' · '):
- 'اختياراتك رح تظهر هون 🌸';
-}
-const emotionPrompts=[
- 'لما تكوني جوعانة، شو الإشارات اللي ممكن تلاحظيها بجسمك؟',
- 'هل ممكن نكون مش جوعانين جسديا، بس نفسنا بأكلة معينة؟',
- 'شو ممكن تعملي لما تكوني متوترة وبدك تهتمي بحالك؟',
- 'كيف بتعرفي إنك شبعتِ ومرتاحِة؟'
-];
-function drawEmotion(){
- document.getElementById('gameContent').innerHTML=`
- <h2>💗 جوعي ولا مشاعري؟</h2>
- <p class="muted">مش كل رغبة بالأكل لازم نفسرها، خلينا نستكشف إشاراتنا بلطف.</p>
- <div class="big-emoji">🌷</div>
- <div class="prompt" id="emotionQ">${emotionPrompts[Math.floor(Math.random()*emotionPrompts.length)]}</div>
- <p class="muted">احكيلي شو رأيك، وممكن تختاري تحكي أو تكتبي أو تتخطي السؤال.</p>
- <button class="primary" onclick="newEmotion()">سؤال ثاني</button>`;
-}
-function newEmotion(){
- document.getElementById('emotionQ').textContent=
- emotionPrompts[Math.floor(Math.random()*emotionPrompts.length)];
-}
-const quizCards=[
- {q:'لازم نمنع حالنا من كل الحلويات عشان نكون صحيين.',a:['معلومة','إشاعة'],why:'التوازن والتنوع أهم من المنع التام، والحلويات ممكن تكون جزء من نمط غذائي متوازن.'},
- {q:'وجبة واحدة بتحدد إذا كان يومي صحي أو لا.',a:['معلومة','إشاعة'],why:'الصحة بتتأثر بعاداتنا على المدى الطويل، مش بوجبة واحدة.'},
- {q:'الجسم ممكن يعطينا إشارات عن الجوع والشبع.',a:['معلومة','إشاعة'],why:'نقدر نتعلم نلاحظ إشارات الجسم ونستجيب إلها بمرونة.'}
-];
-function drawQuiz(){
- const q=quizCards[Math.floor(Math.random()*quizCards.length)];
- document.getElementById('gameContent').innerHTML=`
- <h2>🥑 معلومة ولا إشاعة؟</h2>
- <div class="prompt">${q.q}</div>
- <div class="options">
- <button class="option" onclick="quizAnswer(this,'${q.a[0]}','${q.why}')">معلومة 🌱</button>
- <button class="option" onclick="quizAnswer(this,'${q.a[1]}','${q.why}')">إشاعة 💭</button>
- </div>
- <div id="quizFeedback"></div>
- <button class="secondary" onclick="drawQuiz()">عبارة ثانية</button>`;
-}
-function quizAnswer(btn,answer,why){
- document.querySelectorAll('#gameContent .option').forEach(x=>x.classList.remove('selected'));
- btn.classList.add('selected');
- document.getElementById('quizFeedback').innerHTML=
- `<div class="feedback">${answer==='معلومة'?'إجابة صحيحة 🌸':'خلينا نفكر فيها سوا 💗'}<br>${why}</div>`;
-}
-function printNotes(){
- const notes=document.getElementById('notes').value;
- const w=window.open('','_blank');
- if(!w){alert('اسمحي بفتح نافذة الطباعة من إعدادات Safari');return;}
- w.document.write('<html lang="ar" dir="rtl"><meta charset="UTF-8"><title>ملخص جلسة MNT</title><body style="font-family:Arial;padding:30px;line-height:2"><h2>MNT Clinic · ملخص الجلسة</h2><p>'+notes.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')+'</p></body></html>');
- w.document.close();w.print();
-}
-renderGames();
+renderCard();
 </script>
 </body>
 </html>
