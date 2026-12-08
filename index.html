@@ -54,7 +54,6 @@
             min-height: 100vh;
         }
 
-        /* القائمة الجانبية */
         .sidebar {
             background: var(--sidebar-bg);
             border-left: 1px solid var(--border-soft);
@@ -146,7 +145,6 @@
             text-align: center;
         }
 
-        /* منطقة المحتوى */
         .main-area {
             padding: 20px 28px 48px;
             max-width: 1280px;
@@ -235,7 +233,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* بانر الترحيب */
         .hero-banner {
             position: relative;
             border-radius: var(--radius-xl);
@@ -310,7 +307,6 @@
             gap: 8px;
         }
 
-        /* شبكة العوالم */
         .worlds-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -375,7 +371,6 @@
             border-radius: var(--radius-pill);
         }
 
-        /* بانر مسار البالغين والجوع العاطفي */
         .adults-track-banner {
             background: linear-gradient(90deg, #FDF2F5 0%, #F5F8F4 100%);
             border: 1.5px solid var(--pink-mid);
@@ -416,7 +411,6 @@
             white-space: nowrap;
         }
 
-        /* القسم السفلي: رسالة اليوم + أبرز الألعاب */
         .lower-grid {
             display: grid;
             grid-template-columns: 230px 1fr;
@@ -557,6 +551,7 @@
             width: 0%;
             background: linear-gradient(90deg, var(--pink-deep), var(--sage-mid));
             border-radius: var(--radius-pill);
+            transition: width 0.35s ease;
         }
 
         .journey-banner {
@@ -583,7 +578,6 @@
             font-weight: 600;
         }
 
-        /* شاشة العالم المستقلة */
         .world-full-header {
             background: #FFFFFF;
             border-radius: var(--radius-xl);
@@ -635,6 +629,11 @@
             margin-bottom: 10px;
         }
 
+        .stage-ready {
+            background: #E5F1E3;
+            color: #2E5A2B;
+        }
+
         .stage-next {
             background: var(--sage-soft);
             color: var(--sage-deep);
@@ -668,6 +667,221 @@
             font-family: 'Cairo', sans-serif;
             font-weight: 800;
             cursor: pointer;
+        }
+
+        .btn-outline-sage.primary-play {
+            background: linear-gradient(135deg, var(--sage-deep), var(--sage-mid));
+            color: #FFFFFF;
+            border: none;
+        }
+
+        /* ================= لعبة تحدي تركيب الطبق ================= */
+        .plate-game-shell {
+            background: #FFFFFF;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            border: 1.5px solid var(--border-soft);
+            box-shadow: var(--shadow-card);
+        }
+
+        .meal-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 20px;
+        }
+
+        .meal-pill {
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border-soft);
+            background: var(--cream-bg);
+            color: var(--ink-main);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .meal-pill.active {
+            background: var(--sage-deep);
+            color: #FFFFFF;
+            border-color: var(--sage-deep);
+        }
+
+        .plate-workspace {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .ingredients-panel {
+            background: var(--cream-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+        }
+
+        .ingredients-panel h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--sage-deep);
+            margin-bottom: 12px;
+        }
+
+        .ing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .ing-chip {
+            background: #FFFFFF;
+            border: 1.5px solid rgba(111, 138, 107, 0.25);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: right;
+            font-family: 'Cairo', sans-serif;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .ing-chip:hover {
+            transform: translateY(-2px);
+            border-color: var(--sage-mid);
+        }
+
+        .ing-chip.in-plate {
+            background: var(--sage-tint);
+            border-color: var(--sage-deep);
+        }
+
+        .ing-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            display: block;
+        }
+
+        .ing-group {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--ink-sub);
+        }
+
+        .ing-plus {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--sage-soft);
+            color: var(--sage-deep);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .ing-chip.in-plate .ing-plus {
+            background: var(--pink-soft);
+            color: var(--pink-deep);
+        }
+
+        .plate-stage-panel {
+            background: linear-gradient(180deg, #FDF9F4 0%, #F5F9F4 100%);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .plate-dropzone {
+            width: 250px;
+            height: 250px;
+            margin: 10px auto 16px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 6px solid #E2EAE0;
+            box-shadow: inset 0 4px 14px rgba(0,0,0,0.05), 0 10px 24px rgba(74, 99, 71, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .plate-dropzone.drag-over {
+            border-color: var(--pink-deep);
+            transform: scale(1.02);
+        }
+
+        .plate-items-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .plate-token {
+            background: var(--sage-soft);
+            color: var(--sage-deep);
+            border: 1px solid rgba(74, 99, 71, 0.25);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .plate-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .feedback-box {
+            margin-top: 20px;
+            background: var(--pink-soft);
+            border: 1.5px solid var(--pink-mid);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            text-align: right;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+            animation: gentleFade 0.25s ease;
+        }
+
+        .feedback-box.balanced {
+            background: var(--sage-tint);
+            border-color: var(--sage-mid);
+        }
+
+        .feedback-box h4 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--ink-main);
+            margin-bottom: 8px;
+        }
+
+        .feedback-box p {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            line-height: 1.7;
+            margin-bottom: 12px;
         }
 
         /* نافذة حوار */
@@ -724,7 +938,8 @@
 
         @media (max-width: 1050px) {
             .worlds-row,
-            .featured-games-grid {
+            .featured-games-grid,
+            .plate-workspace {
                 grid-template-columns: repeat(2, 1fr);
             }
             .lower-grid,
@@ -758,15 +973,18 @@
             .hero-inner h2 {
                 font-size: 1.55rem;
             }
-            .adults-track-banner {
+            .adults-track-banner,
+            .plate-workspace {
+                grid-template-columns: 1fr;
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: stretch;
             }
         }
 
         @media (max-width: 520px) {
             .worlds-row,
-            .featured-games-grid {
+            .featured-games-grid,
+            .ing-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -775,7 +993,6 @@
 <body>
 
     <div class="app-shell">
-        <!-- القائمة الجانبية -->
         <aside class="sidebar" id="sidebar">
             <div class="brand-block">
                 <svg width="56" height="34" viewBox="0 0 80 48" fill="none">
@@ -847,7 +1064,7 @@
                 </button>
 
                 <div class="top-tools">
-                    <button class="icon-pill-btn" onclick="openNotice('لوحة الأخصائية (المرحلة الخامسة)', 'لوحة خاصة بأخصائية التغذية العلاجية رنين غانم لمتابعة التقدم والملفات والتقارير، وسيتم بناؤها في المرحلة الخامسة حسب الدستور.')">
+                    <button class="icon-pill-btn" onclick="openNotice('لوحة الأخصائية (المرحلة الخامسة)', 'لوحة خاصة بأخصائية التغذية العلاجية رنين غانم لمتابعة التقدم والملفات والتقارير، ورح نشتغل عليها في المرحلة الخامسة حسب الدستور.')">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A6347" stroke-width="2.2">
                             <rect x="3" y="11" width="18" height="11" rx="2"/>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -855,7 +1072,7 @@
                         <span>لوحة الأخصائية</span>
                     </button>
 
-                    <button class="icon-circle-btn" onclick="openNotice('تحديث الواجهة', 'تم تثبيت النسخة المستقرة الأولى للواجهة الرئيسية والعوالم ومسار البالغين والجوع العاطفي. الخطوة التالية هي بناء لعبة تركيب الطبق.')">
+                    <button class="icon-circle-btn" onclick="openNotice('شو الجديد هون؟', 'صارت لعبة تحدي تركيب الطبق جاهزة للتجربة مع تعديل لطيف باللهجة العامية وبلا أي عقوبات!')" aria-label="الإشعارات">
                         <span class="notif-dot"></span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A6347" stroke-width="2.2">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -863,7 +1080,7 @@
                         </svg>
                     </button>
 
-                    <button class="icon-circle-btn" onclick="openNotice('استخدام مجاني بالكامل', 'المنصة مجانية وتعمل مباشرة من المتصفح دون تنزيل تطبيق أو قيود معقدة.')">
+                    <button class="icon-circle-btn" onclick="openNotice('تجربة مجانية ومريحة', 'كلشي هون مجاني وبدون تعقيد؛ جرّبي، عدّلي، وتعلّمي على راحتك.')" aria-label="الملف الشخصي">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A6347" stroke-width="2.2">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
@@ -967,16 +1184,14 @@
                     </article>
                 </div>
 
-                <!-- مسار البالغين والجوع العاطفي (+19 سنة) -->
                 <div class="adults-track-banner" onclick="openWorldScreen('adults')">
                     <div>
                         <h4>مسار البالغين: فهم الجوع العاطفي والوعي الغذائي (+19 سنة)</h4>
-                        <p>مساحة هادئة وداعمة للبالغين والصبايا للتمييز بين الجوع الجسدي والجوع العاطفي وبناء بدائل مريحة دون لوم أو حرمان.</p>
+                        <p>مساحة هادئة للبالغين والصبايا لفهم محفزات الجوع العاطفي، التوتر اليومي، وبناء عادات مرنة دون لوم أو حرمان.</p>
                     </div>
                     <button class="adults-open-btn" type="button">دخول مسار البالغين ←</button>
                 </div>
 
-                <!-- رسالة اليوم + أبرز الألعاب -->
                 <div class="lower-grid">
                     <div class="daily-note-card">
                         <h4>
@@ -995,18 +1210,30 @@
                         </h3>
 
                         <div class="featured-games-grid">
-                            <div class="mini-game-card" onclick="openNotice('بطاقات المواقف (المرحلة الثالثة)', 'بطاقات تفاعلية تنقلب بحركة سلسة وتعرض مواقف حياتية لاختيار القرار الأنسب مع شرح تربوي داعم.')">
+                            <div class="mini-game-card" onclick="openPlateGame()">
+                                <svg class="mini-game-art" viewBox="0 0 90 80" fill="none">
+                                    <circle cx="45" cy="42" r="24" fill="#FFFFFF" stroke="#6F8A6B" stroke-width="3"/>
+                                    <circle cx="38" cy="36" r="5" fill="#8FA88B"/>
+                                    <circle cx="52" cy="37" r="5" fill="#E89CAE"/>
+                                    <circle cx="44" cy="49" r="5" fill="#E4B86A"/>
+                                </svg>
+                                <h5>تركيب الطبق</h5>
+                                <p>ركّبي وجبتك وعدّليها بذكاء</p>
+                                <button class="circle-arrow-btn" type="button">←</button>
+                            </div>
+
+                            <div class="mini-game-card" onclick="openNotice('بطاقات المواقف (المرحلة الثالثة)', 'رح نبنيها في المرحلة الثالثة مع تعديل لطيف وشرح باللهجة العامية لكل موقف.')">
                                 <svg class="mini-game-art" viewBox="0 0 90 80" fill="none">
                                     <rect x="18" y="16" width="32" height="46" rx="6" transform="rotate(-10 18 16)" fill="#F3CBD4" stroke="#C97687" stroke-width="2"/>
                                     <rect x="38" y="14" width="32" height="46" rx="6" transform="rotate(8 38 14)" fill="#FFFFFF" stroke="#6F8A6B" stroke-width="2"/>
                                     <path d="M54 32C52 30 49 32 49 35C49 38 54 41 54 41C54 41 59 38 59 35C59 32 56 30 54 32Z" fill="#6F8A6B"/>
                                 </svg>
                                 <h5>بطاقات المواقف</h5>
-                                <p>ماذا تفعلين في هذا الموقف؟</p>
+                                <p>شو بتعملي بهيك موقف؟</p>
                                 <button class="circle-arrow-btn" type="button">←</button>
                             </div>
 
-                            <div class="mini-game-card" onclick="openNotice('نرد المشاعر (المرحلة الثالثة)', 'نرد ثلاثي الأبعاد يفتح تحديات وسؤالاً جديداً لاكتشاف الإشارات والمشاعر بمرح.')">
+                            <div class="mini-game-card" onclick="openNotice('نرد المشاعر (المرحلة الثالثة)', 'نرد ثلاثي الأبعاد رح يفتح أسئلة وتعديلات لطيفة حول المشاعر والأكل في المرحلة الثالثة.')">
                                 <svg class="mini-game-art" viewBox="0 0 90 80" fill="none">
                                     <polygon points="45,14 72,28 72,56 45,70 18,56 18,28" fill="#F2B5C1" stroke="#C97687" stroke-width="2"/>
                                     <polyline points="18,28 45,42 72,28" stroke="#C97687" stroke-width="2" fill="none"/>
@@ -1016,11 +1243,11 @@
                                     <circle cx="45" cy="26" r="3" fill="#8C4A58"/>
                                 </svg>
                                 <h5>نرد المشاعر</h5>
-                                <p>ارمي النرد واكتشفي سؤالاً جديداً</p>
+                                <p>ارمي النرد واكتشفي سؤال جديد</p>
                                 <button class="circle-arrow-btn" type="button">←</button>
                             </div>
 
-                            <div class="mini-game-card" onclick="openNotice('عجلة الخيارات (المرحلة الثالثة)', 'عجلة تفاعلية تدور وتتوقف على تحدٍ أو سؤال للتفكير والحوار حول الاختيارات اليومية.')">
+                            <div class="mini-game-card" onclick="openNotice('عجلة الخيارات (المرحلة الثالثة)', 'عجلة تفاعلية رح نضيفها في المرحلة الثالثة مع تعديل داعم لكل تحدي.')">
                                 <svg class="mini-game-art" viewBox="0 0 90 80" fill="none">
                                     <circle cx="45" cy="42" r="26" fill="#FFFFFF" stroke="#C97687" stroke-width="2.5"/>
                                     <path d="M45 42L45 16A26 26 0 0 1 68 30Z" fill="#E9EFE7"/>
@@ -1030,17 +1257,6 @@
                                 </svg>
                                 <h5>عجلة الخيارات</h5>
                                 <p>مفاجآت وأسئلة للتفكير والحوار</p>
-                                <button class="circle-arrow-btn" type="button">←</button>
-                            </div>
-
-                            <div class="mini-game-card" onclick="openNotice('تركيب الطبق وتحدي الأسبوع (المرحلة الثانية)', 'اللعبة الأساسية القادمة في المرحلة الثانية: اختيار الوجبة والمكونات وتحليلها وتقديم اقتراحات تعليمية.')">
-                                <svg class="mini-game-art" viewBox="0 0 90 80" fill="none">
-                                    <path d="M16 64C34 48 56 44 74 30" stroke="#8FA88B" stroke-width="3.5" stroke-linecap="round"/>
-                                    <line x1="62" y1="34" x2="62" y2="16" stroke="#4A6347" stroke-width="2.5"/>
-                                    <path d="M62 16L76 21L62 27Z" fill="#E07A8E"/>
-                                </svg>
-                                <h5>تحدي الأسبوع</h5>
-                                <p>عادة صغيرة.. بأثر كبير</p>
                                 <button class="circle-arrow-btn" type="button">←</button>
                             </div>
                         </div>
@@ -1056,9 +1272,9 @@
                         </svg>
                         <div class="achievements-text">
                             <strong>إنجازاتك</strong>
-                            <span>0 / 12 تجربة مكتملة</span>
+                            <span id="achText">0 / 12 تجربة مكتملة</span>
                             <div class="progress-track">
-                                <div class="progress-fill" style="width: 0%;"></div>
+                                <div class="progress-fill" id="achBar" style="width: 0%;"></div>
                             </div>
                         </div>
                     </div>
@@ -1086,6 +1302,66 @@
                 <div id="worldDetailGames" class="world-games-grid"></div>
             </section>
 
+            <!-- شاشة لعبة تحدي تركيب الطبق التفاعلية -->
+            <section id="view-plate-game" class="view-section">
+                <button class="back-pill" onclick="switchView('home')">
+                    <span>→ العودة إلى الرئيسية</span>
+                </button>
+
+                <div class="plate-game-shell">
+                    <span class="badge-stage stage-ready">المرحلة الثانية • لعبة تفاعلية مع تعديل بالعامية</span>
+                    <h2 style="font-size:1.5rem; font-weight:900; color:var(--sage-deep); margin-bottom:6px;">تحدي تركيب الطبق</h2>
+                    <p style="color:var(--ink-sub); font-size:0.92rem; line-height:1.65;">
+                        اختاري نوع الوجبة، وبعدها أضيفي أو احذفي المكونات باللمس أو بالسحب للصحن. وإذا كان الطبق ناقص أو بده تعديل، بنظبطه سوا بكل روقان!
+                    </p>
+
+                    <div class="meal-pills" id="mealPills">
+                        <button class="meal-pill active" data-meal="breakfast" onclick="selectMeal('breakfast', this)">فطور الصبح</button>
+                        <button class="meal-pill" data-meal="lunch" onclick="selectMeal('lunch', this)">وجبة الغداء</button>
+                        <button class="meal-pill" data-meal="snack" onclick="selectMeal('snack', this)">سناك / بين الوجبات</button>
+                        <button class="meal-pill" data-meal="dinner" onclick="selectMeal('dinner', this)">عشاء خفيف</button>
+                    </div>
+
+                    <div class="plate-workspace">
+                        <div class="ingredients-panel">
+                            <h4>المكونات المتاحة (اضغطي أو اسحبي للصحن)</h4>
+                            <div class="ing-grid" id="ingredientsList"></div>
+                        </div>
+
+                        <div class="plate-stage-panel">
+                            <h4 style="color:var(--sage-deep); font-weight:800;">صحنكِ الآن (<span id="plateCount">0</span> مكونات)</h4>
+                            <div class="plate-dropzone" id="plateZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                                <div class="plate-items-list" id="plateItemsList">
+                                    <span style="color:var(--ink-sub); font-size:0.84rem; font-weight:700;">لسا فاضي.. بلّشي أضيفي مكونات 🌿</span>
+                                </div>
+                            </div>
+
+                            <div class="plate-actions">
+                                <button class="btn-outline-sage primary-play" style="width:auto; padding:10px 22px;" onclick="analyzePlate()">
+                                    حلّلي طبقي
+                                </button>
+                                <button class="btn-outline-sage" style="width:auto; padding:10px 18px;" onclick="clearPlate()">
+                                    تفريغ الصحن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-box" id="plateFeedback">
+                        <h4 id="feedbackTitle"></h4>
+                        <p id="feedbackBody"></p>
+                        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                            <button class="btn-outline-sage" style="width:auto; padding:8px 18px;" onclick="focusEditPlate()">
+                                بدي أعدّل على الطبق
+                            </button>
+                            <button class="btn-outline-sage primary-play" style="width:auto; padding:8px 20px;" onclick="completePlateChallenge()">
+                                تمام هيك، اعتمدي إنجازي ♥
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section id="view-worlds" class="view-section">
                 <h2 class="block-title">جميع العوالم والمسارات</h2>
                 <div class="worlds-row" id="worldsTabClone"></div>
@@ -1095,21 +1371,21 @@
             <section id="view-library" class="view-section">
                 <div class="world-full-header">
                     <h2 style="color:var(--sage-deep); font-size:1.35rem; margin-bottom:6px;">مكتبتي</h2>
-                    <p style="color:var(--ink-sub);">ستظهر هنا الأنشطة والتجارب التي تبدئين بها مع تقدم المراحل.</p>
+                    <p style="color:var(--ink-sub);">تحدي تركيب الطبق متاح الآن من الرئيسية أو من عالم الغذاء المرن والواعي.</p>
                 </div>
             </section>
 
             <section id="view-achievements" class="view-section">
                 <div class="world-full-header">
-                    <h2 style="color:var(--sage-deep); font-size:1.35rem; margin-bottom:6px;">إنجازاتي (0 / 12)</h2>
-                    <p style="color:var(--ink-sub);">لا توجد عقوبات أو خصم للنقاط؛ كل خطوة استكشاف تُحسب لكِ بإيقاعكِ المريح.</p>
+                    <h2 style="color:var(--sage-deep); font-size:1.35rem; margin-bottom:6px;" id="achPageTitle">إنجازاتي (0 / 12)</h2>
+                    <p style="color:var(--ink-sub);">ما في أي خصم أو عقوبة؛ كل خطوة بتجربيها وبتعدّلي فيها هي تعلّم حقيقي بإيقاعك.</p>
                 </div>
             </section>
 
             <section id="view-favorites" class="view-section">
                 <div class="world-full-header">
                     <h2 style="color:var(--sage-deep); font-size:1.35rem; margin-bottom:6px;">المفضلة ♥</h2>
-                    <p style="color:var(--ink-sub);">احفظي ألعابكِ المفضلة ورسائلكِ الداعمة للرجوع إليها في أي وقت.</p>
+                    <p style="color:var(--ink-sub);">احفظي ألعابكِ المفضلة ورسائلكِ الداعمة للرجوع إليها بأي وقت.</p>
                 </div>
             </section>
         </div>
@@ -1119,125 +1395,301 @@
         <div class="modal-box" onclick="event.stopPropagation()">
             <h3 id="noticeTitle"></h3>
             <p id="noticeBody"></p>
-            <button class="modal-ok" onclick="closeNotice()">حسناً</button>
+            <button class="modal-ok" onclick="closeNotice()">تمام</button>
         </div>
     </div>
 
     <script>
+        const INGREDIENTS = [
+            { id: "eggs", name: "بيض مسلوق أو أومليت", group: "بروتين", type: "protein" },
+            { id: "chicken", name: "دجاج مشوي أو مسلوق", group: "بروتين", type: "protein" },
+            { id: "labneh", name: "لبنة أو زبادي", group: "بروتين", type: "protein" },
+            { id: "legumes", name: "حمص / فول / عدس", group: "بروتين ونشويات", type: "protein" },
+            { id: "veggies", name: "خضار وسلطة ملونة", group: "خضار", type: "veggie" },
+            { id: "cucumber_tom", name: "خيار وبندورة ونعنع", group: "خضار", type: "veggie" },
+            { id: "bread", name: "خبز قمح كامل / توست", group: "نشويات", type: "carb" },
+            { id: "rice_burghul", name: "رز أو برغل أو فريكة", group: "نشويات", type: "carb" },
+            { id: "olive_oil", name: "زيت زيتون بلدي", group: "دهون صحية", type: "fat" },
+            { id: "nuts_avocado", name: "مكسرات أو أفوكادو", group: "دهون صحية", type: "fat" }
+        ];
+
+        const MEAL_LABELS = {
+            breakfast: "فطور الصبح",
+            lunch: "وجبة الغداء",
+            snack: "سناك / بين الوجبات",
+            dinner: "عشاء خفيف"
+        };
+
+        let currentMeal = "breakfast";
+        let selectedPlateIds = [];
+        let completedChallenges = 0;
+
         const WORLDS_INFO = {
             emotions: {
                 title: "عالم المشاعر والأكل",
-                subtitle: "فهم إشارات الجسم والمشاعر وعلاقتها بالاختيارات اليومية دون لوم أو حكم.",
+                subtitle: "نفهم إشارات جسمنا ومشاعرنا بدون لوم ولا حكم؛ وكل تحدي فيه تعديل لطيف بالعامية.",
                 games: [
-                    { name: "لعبة المشاعر والجوع", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "التفريق بين الجوع الجسدي والرغبة المرتبطة بمواقف عاطفية أو ضغط." },
-                    { name: "نرد المشاعر", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "رمي النرد لاكتشاف موقف أو سؤال تأملي حول المشاعر." },
-                    { name: "بطاقات المواقف", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "بطاقات قابلة للقلب لمناقشة ردود الفعل اليومية بهدوء." }
+                    { name: "لعبة المشاعر والجوع", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "نفرّق بين الجوع الجسدي وبين الجوع العاطفي أو الملل، وإذا صار خلط بنعدّلها مع بعض." },
+                    { name: "نرد المشاعر", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "ارمي النرد وجاوبي، وإذا في فكرة بدها تعديل بنوضّحها بأسلوب مريح." },
+                    { name: "بطاقات المواقف", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "مواقف يومية ببطاقات متحركة مع تعديل داعم لكل اختيار." }
                 ]
             },
             flexible: {
                 title: "عالم الغذاء المرن والواعي",
-                subtitle: "بناء وجبات متوازنة ومرنة بعيداً عن القوائم الصارمة أو الحرمان.",
+                subtitle: "وجبات متوازنة ومرنة من غير حرمان ولا قوائم قاسية.",
                 games: [
-                    { name: "تحدي تركيب الطبق", stage: "المرحلة الثانية (القادمة)", cls: "stage-next", desc: "اختيار الوجبة، إضافة وحذف المكونات، وتحليل التوازن مع اقتراحات تعليمية." },
-                    { name: "صنفي الأطعمة", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "تصنيف الأطعمة والمجموعات وفهم تنوعها." },
-                    { name: "عجلة الخيارات", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "عجلة تفاعلية لاستكشاف اختيارات يومية متنوعة." }
+                    { name: "تحدي تركيب الطبق", stage: "جاهزة للعب الآن", cls: "stage-ready", action: "plate", desc: "ركّبي طبقك، حلّليه، وعدّليه إذا بدو توازن أكثر باللهجة العامية." },
+                    { name: "صنفي الأطعمة", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "رتّبي الأطعمة وتعلّمي تنوّعها بدون تصنيف ممنوع ومسموح." },
+                    { name: "عجلة الخيارات", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "عجلة تفاعلية لاختيارات يومية واقعية." }
                 ]
             },
             bodyimage: {
                 title: "عالم صورة الجسم وتقبّل الذات",
-                subtitle: "تعزيز تقبّل الذات والتعامل الواعي مع المقارنات ورسائل وسائل التواصل.",
+                subtitle: "مساحة بتدعم تقبّل جسمك وتخفف مقارنات السوشيال ميديا.",
                 games: [
-                    { name: "مرآة التقدير والوعي", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "أنشطة وتأملات لفصل قيمة الإنسان عن المظهر أو الوزن." },
-                    { name: "ميزان المعلومات", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "مقارنة الادعاءات الرائجة بالأدلة العلمية بأسلوب مبسط." }
+                    { name: "مرآة التقدير والوعي", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "تأملات لطيفة لفصل قيمة الإنسان عن المظهر أو الميزان." },
+                    { name: "ميزان المعلومات", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "نفرّق بين الحكي المنتشر وبين المعلومة العلمية الواضحة." }
                 ]
             },
             habits: {
                 title: "عالم التوازن والعادات",
-                subtitle: "تطوير عادات صغيرة مستدامة تخدم راحتك وصحتك على المدى الطويل.",
+                subtitle: "عادات صغيرة ومريحة بتكبر معك خطوة بخطوة.",
                 games: [
-                    { name: "تحدي الأسبوع", stage: "المرحلة الثانية / الرابعة", cls: "stage-next", desc: "اختيار عادة صغيرة قابلة للتطبيق وتجربتها بمرونة." },
-                    { name: "إشارات جسمي", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "الانتباه لإشارات الجوع والشبع والراحة أثناء اليوم." }
+                    { name: "تحدي الأسبوع", stage: "المرحلة الثانية / الرابعة", cls: "stage-next", desc: "نختار عادة صغيرة قابلة للتطبيق ونعدّلها حسب يومك." },
+                    { name: "إشارات جسمي", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "ننتبه للجوع والشبع والراحة بدون ضغط." }
                 ]
             },
             adults: {
                 title: "مسار البالغين: فهم الجوع العاطفي والوعي الغذائي (+19 سنة)",
-                subtitle: "مساحة هادئة للبالغين والصبايا لفهم محفزات الجوع العاطفي، التوتر اليومي، وبناء عادات مرنة دون شعور بالذنب.",
+                subtitle: "مساحة رايقة للبالغين والصبايا نفهم فيها ليش أحياناً بناكل ونحنا مش جوعانين جسدياً، وكيف نعدّلها بدون ذنب.",
                 games: [
-                    { name: "خريطة الجوع الجسدي vs العاطفي", stage: "مسار البالغين", cls: "stage-next", desc: "استكشاف الفروقات العملية بين الحاجة الفسيولوجية للأكل والرغبة المرتبطة بالمشاعر أو الإرهاق." },
-                    { name: "مواقف اليوم والضغوط", stage: "مسار البالغين", cls: "stage-queue", desc: "سيناريوهات واقعية للتعامل بهدوء مع ضغط العمل أو الملل أو التوتر دون أحكام." },
-                    { name: "بناء خطوات بديلة مريحة", stage: "مسار البالغين", cls: "stage-queue", desc: "اختيار خطوات عملية لطيفة تناسب يومك وإيقاعك الشخصي." }
+                    { name: "جوع جسدي ولا جوع عاطفي؟", stage: "مسار البالغين", cls: "stage-ready", action: "plate", desc: "ابدئي بتجربة تركيب الطبق أو استكشاف الوجبات بمرونة قبل فتح ألعاب المشاعر الكاملة." },
+                    { name: "مواقف الضغط والروتين", stage: "المرحلة الثالثة", cls: "stage-queue", desc: "تعديلات عملية للتعامل مع تعب الشغل أو التوتر بدون لوم للنفس." },
+                    { name: "بناء بدائل مريحة", stage: "المرحلة الرابعة", cls: "stage-queue", desc: "خيارات بتريّح بالك وجسمك وقت الضغوط." }
                 ]
             }
         };
 
+        function renderIngredients() {
+            const list = document.getElementById("ingredientsList");
+            list.innerHTML = INGREDIENTS.map(item => {
+                const active = selectedPlateIds.includes(item.id);
+                return `
+                    <button type="button" class="ing-chip ${active ? "in-plate" : ""}" draggable="true" ondragstart="handleDragStart(event, '${item.id}')" onclick="toggleIngredient('${item.id}')">
+                        <div>
+                            <span class="ing-name">${item.name}</span>
+                            <span class="ing-group">${item.group}</span>
+                        </div>
+                        <span class="ing-plus">${active ? "−" : "+"}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderPlate() {
+            const listEl = document.getElementById("plateItemsList");
+            const countEl = document.getElementById("plateCount");
+            countEl.textContent = selectedPlateIds.length;
+
+            if (selectedPlateIds.length === 0) {
+                listEl.innerHTML = `<span style="color:var(--ink-sub); font-size:0.84rem; font-weight:700;">لسا فاضي.. بلّشي أضيفي مكونات 🌿</span>`;
+                return;
+            }
+
+            listEl.innerHTML = selectedPlateIds.map(id => {
+                const item = INGREDIENTS.find(x => x.id === id);
+                if (!item) return "";
+                return `<span class="plate-token" onclick="toggleIngredient('${item.id}')" title="اضغطي للإزالة">${item.name} ×</span>`;
+            }).join("");
+        }
+
+        function toggleIngredient(id) {
+            if (selectedPlateIds.includes(id)) {
+                selectedPlateIds = selectedPlateIds.filter(x => x !== id);
+            } else {
+                selectedPlateIds.push(id);
+            }
+            document.getElementById("plateFeedback").classList.remove("show");
+            renderIngredients();
+            renderPlate();
+        }
+
+        function handleDragStart(ev, id) {
+            ev.dataTransfer.setData("text/plain", id);
+        }
+
+        function handleDragOver(ev) {
+            ev.preventDefault();
+            document.getElementById("plateZone").classList.add("drag-over");
+        }
+
+        function handleDragLeave() {
+            document.getElementById("plateZone").classList.remove("drag-over");
+        }
+
+        function handleDrop(ev) {
+            ev.preventDefault();
+            document.getElementById("plateZone").classList.remove("drag-over");
+            const id = ev.dataTransfer.getData("text/plain");
+            if (id && !selectedPlateIds.includes(id)) {
+                selectedPlateIds.push(id);
+                document.getElementById("plateFeedback").classList.remove("show");
+                renderIngredients();
+                renderPlate();
+            }
+        }
+
+        function selectMeal(mealKey, btn) {
+            currentMeal = mealKey;
+            document.querySelectorAll(".meal-pill").forEach(p => p.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            document.getElementById("plateFeedback").classList.remove("show");
+        }
+
+        function clearPlate() {
+            selectedPlateIds = [];
+            document.getElementById("plateFeedback").classList.remove("show");
+            renderIngredients();
+            renderPlate();
+        }
+
+        function analyzePlate() {
+            const box = document.getElementById("plateFeedback");
+            const title = document.getElementById("feedbackTitle");
+            const body = document.getElementById("feedbackBody");
+            const mealName = MEAL_LABELS[currentMeal];
+
+            if (selectedPlateIds.length === 0) {
+                box.className = "feedback-box show";
+                title.textContent = "خلينا نبلّش مع بعض! 🌱";
+                body.textContent = `صحن «${mealName}» فاضي هسا. اختاري مكونين أو ثلاثة من القائمة وجرّبي شوفي كيف بصير توازن الوجبة.`;
+                return;
+            }
+
+            const chosen = INGREDIENTS.filter(x => selectedPlateIds.includes(x.id));
+            const hasProtein = chosen.some(x => x.type === "protein");
+            const hasVeggie = chosen.some(x => x.type === "veggie");
+            const hasCarb = chosen.some(x => x.type === "carb");
+            const hasFat = chosen.some(x => x.type === "fat");
+
+            const edits = [];
+            if (!hasProtein) edits.push("نضيف مصدر بروتين (مثل بيض، لبنة، أو دجاج) ليعطينا شبع أهدى وأطول.");
+            if (!hasVeggie) edits.push("نضيف خضار أو سلطة ملونة لتزيد الفيتامينات والألياف.");
+            if (!hasCarb && currentMeal !== "snack") edits.push("نضيف شوية نشويات (خبز قمح كامل أو رز/برغل) للطاقة.");
+            if (!hasFat) edits.push("نضيف لمسة دهون صحية مثل زيت زيتون أو مكسرات.");
+
+            if (edits.length === 0) {
+                box.className = "feedback-box show balanced";
+                title.textContent = `يا سلام! صحن «${mealName}» متوازن ومرتّب ✨`;
+                body.textContent = "جمعتي بين البروتين، الخضار، النشويات، والدهون الصحية بطريقة مريحة ومشبعة بدون أي حرمان. بتقدري تعتمدي إنجازك أو تعدّلي وتجرّبي خيارات ثانية.";
+            } else {
+                box.className = "feedback-box show";
+                title.textContent = `بدنا تعديل بسيط على «${mealName}» 💡`;
+                body.textContent = `اختياراتك حلوة، وبس لو نعدّل هالنقطة رح يصير الطبق أكمل: ${edits.join(" وكمان ")} جرّبي عدّلي هسا وشوفي النتيجة!`;
+            }
+        }
+
+        function focusEditPlate() {
+            document.getElementById("plateFeedback").classList.remove("show");
+            document.getElementById("ingredientsList").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function completePlateChallenge() {
+            if (selectedPlateIds.length === 0) {
+                openNotice("لسا ما ضفتي مكونات", "أضيفي مكونات للصحن أولاً حتى نعتمد التجربة.");
+                return;
+            }
+            if (completedChallenges < 12) {
+                completedChallenges += 1;
+            }
+            const pct = Math.round((completedChallenges / 12) * 100);
+            document.getElementById("achText").textContent = `${completedChallenges} / 12 تجربة مكتملة`;
+            document.getElementById("achPageTitle").textContent = `إنجازاتي (${completedChallenges} / 12)`;
+            document.getElementById("achBar").style.width = `${pct}%`;
+
+            openNotice("يعطيكِ العافية! 🌿", `انحسبت لكِ خطوة ضمن إنجازاتك (${completedChallenges} / 12) بدون أي ضغط. فيكِ تكملي استكشاف أو ترجعي تعدّلي بأي وقت.`);
+        }
+
+        function openPlateGame() {
+            switchView("plate-game");
+            renderIngredients();
+            renderPlate();
+        }
+
         function switchView(viewName, navBtn) {
-            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-            if (viewName === 'worlds') {
-                const cloneTarget = document.getElementById('worldsTabClone');
-                const sourceRow = document.querySelector('#view-home .worlds-row');
-                const adultsTarget = document.getElementById('adultsTabClone');
-                const adultsSource = document.querySelector('#view-home .adults-track-banner');
+            document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+            if (viewName === "worlds") {
+                const cloneTarget = document.getElementById("worldsTabClone");
+                const sourceRow = document.querySelector("#view-home .worlds-row");
+                const adultsTarget = document.getElementById("adultsTabClone");
+                const adultsSource = document.querySelector("#view-home .adults-track-banner");
                 if (cloneTarget && sourceRow) cloneTarget.innerHTML = sourceRow.innerHTML;
                 if (adultsTarget && adultsSource) adultsTarget.innerHTML = adultsSource.outerHTML;
             }
-            const target = document.getElementById('view-' + viewName);
-            if (target) target.classList.add('active');
+            const target = document.getElementById("view-" + viewName);
+            if (target) target.classList.add("active");
 
-            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
             if (navBtn) {
-                navBtn.classList.add('active');
+                navBtn.classList.add("active");
             } else {
                 const match = document.querySelector(`.nav-item[data-view="${viewName}"]`);
-                if (match) match.classList.add('active');
+                if (match) match.classList.add("active");
             }
 
-            document.getElementById('sidebar').classList.remove('open');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById("sidebar").classList.remove("open");
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function openWorldScreen(key) {
             const info = WORLDS_INFO[key];
             if (!info) return;
 
-            document.getElementById('worldDetailHeader').innerHTML = `
+            document.getElementById("worldDetailHeader").innerHTML = `
                 <h2 style="font-size:1.5rem; font-weight:900; color:var(--sage-deep); margin-bottom:6px;">${info.title}</h2>
                 <p style="color:var(--ink-sub); max-width:700px; line-height:1.65;">${info.subtitle}</p>
             `;
 
-            document.getElementById('worldDetailGames').innerHTML = info.games.map(g => `
-                <div class="world-game-card">
-                    <div>
-                        <span class="badge-stage ${g.cls}">${g.stage}</span>
-                        <h4>${g.name}</h4>
-                        <p>${g.desc}</p>
+            document.getElementById("worldDetailGames").innerHTML = info.games.map(g => {
+                const btnHtml = g.action === "plate"
+                    ? `<button class="btn-outline-sage primary-play" onclick="openPlateGame()">العبي الآن</button>`
+                    : `<button class="btn-outline-sage" onclick="openNotice('${g.name}', 'رح ننفّذها في المرحلة المحددة بالدستور مع تعديل لطيف باللهجة العامية وبنفس الروح الداعمة.')">تفاصيل المرحلة</button>`;
+                return `
+                    <div class="world-game-card">
+                        <div>
+                            <span class="badge-stage ${g.cls}">${g.stage}</span>
+                            <h4>${g.name}</h4>
+                            <p>${g.desc}</p>
+                        </div>
+                        ${btnHtml}
                     </div>
-                    <button class="btn-outline-sage" onclick="openNotice('${g.name}', 'هذه التجربة معتمدة ضمن خطة العمل وسيتم بناؤها في المرحلة المحددة لتكون تفاعلية وكاملة.')">
-                        تفاصيل التنفيذ
-                    </button>
-                </div>
-            `).join('');
+                `;
+            }).join("");
 
-            switchView('world-detail');
+            switchView("world-detail");
         }
 
         function scrollToSection(id) {
             const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            if (el) el.scrollIntoView({ behavior: "smooth" });
         }
 
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById("sidebar").classList.toggle("open");
         }
 
         function openNotice(title, body) {
-            document.getElementById('noticeTitle').textContent = title;
-            document.getElementById('noticeBody').textContent = body;
-            document.getElementById('noticeModal').classList.add('show');
+            document.getElementById("noticeTitle").textContent = title;
+            document.getElementById("noticeBody").textContent = body;
+            document.getElementById("noticeModal").classList.add("show");
         }
 
         function closeNotice() {
-            document.getElementById('noticeModal').classList.remove('show');
+            document.getElementById("noticeModal").classList.remove("show");
         }
+
+        renderIngredients();
+        renderPlate();
     </script>
 </body>
 </html>
