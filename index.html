@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNT Mind & Food Games</title>
+<style>
+:root{--green:#43845e;--pink:#e9a9bd;--bg:#f7faf6;--card:#fff;--ink:#344b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{text-align:center;padding:28px 16px;background:#eaf3e9}
+.logo{font-size:34px;font-weight:800;color:var(--green);letter-spacing:3px}
+header h1{margin:8px 0;font-size:25px}
+header p{margin:8px;color:#61796a}
+main{max-width:850px;margin:auto;padding:18px}
+section{background:var(--card);padding:18px;border-radius:20px;margin-bottom:16px;box-shadow:0 3px 15px #243b2910}
+h2{font-size:20px;margin:0 0 14px}
+label{font-weight:bold}
+select{width:100%;padding:13px;border:1px solid #dce7dc;border-radius:12px;background:white;font-size:16px;margin-top:8px}
+.scenarios,.foods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{font:inherit;cursor:pointer}
+.scenario,.food{border:1px solid #e1e9e1;background:white;border-radius:15px;padding:14px;text-align:center;color:var(--ink)}
+.scenario{min-height:105px}
+.scenario span{display:block;font-size:30px;margin-bottom:7px}
+.scenario.active,.food.active{border:2px solid var(--green);background:#edf6ef}
+.food{padding:12px 7px;min-height:85px}
+.food span{display:block;font-size:26px;margin-bottom:5px}
+.food small{color:#718075}
+.primary{background:var(--green);color:white;border:0;border-radius:13px;padding:14px 20px;width:100%;margin-top:14px;font-weight:bold}
+.secondary{background:#f5eaf0;color:#80556a;border:0;border-radius:12px;padding:12px;width:100%;margin-top:9px}
+.note{background:#f8f1f5;padding:13px;border-radius:13px;line-height:1.8}
+#result{display:none}
+#result ul{line-height:2}
+footer{text-align:center;padding:20px;color:#718075;font-size:13px}
+body.playful{--bg:#fff8f7;--green:#bd718e;--ink:#634b58}
+body.modern{--bg:#f2f6fb;--green:#527ca0;--ink:#344b60}
+@media(max-width:420px){main{padding:12px}.scenarios,.foods{gap:8px}.scenario{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MNT</div>
+ <h1>Mind & Food Games</h1>
+ <p>مساحة نكتشف فيها اختياراتنا الغذائية</p>
+ <small> MNT Clinic · Dt. Raneen Ghanem</small>
+</header>
+
+<main>
+<section>
+ <h2>🌸 اختاري تجربتك</h2>
+ <label>الفئة العمرية</label>
+ <select id="age">
+  <option value="little">6–9 سنوات · Little Explorers</option>
+  <option value="smart" selected>10–13 سنة · Smart Choices</option>
+  <option value="mindful">14–18 سنة · Mindful Me</option>
+ </select>
+ <label style="display:block;margin-top:16px">شكل اللعبة</label>
+ <select id="style">
+  <option value="professional">احترافي وناعم</option>
+  <option value="playful">مرح ورسومات لطيفة</option>
+  <option value="modern">عصري وتفاعلي</option>
+ </select>
+</section>
+
+<section>
+ <h2>🎒 اختاري الموقف</h2>
+ <div class="scenarios" id="scenarios">
+  <button class="scenario active" data-scene="school"><span>🎒</span>يوم المدرسة</button>
+  <button class="scenario" data-scene="trip"><span>🧺</span>رحلة مع الصديقات</button>
+  <button class="scenario" data-scene="quick"><span>⏰</span>صباح مستعجل</button>
+  <button class="scenario" data-scene="canteen"><span>🏫</span>مقصف المدرسة</button>
+ </div>
+</section>
+
+<section>
+ <h2 id="sceneTitle">🎒 يوم المدرسة</h2>
+ <p id="sceneDesc">عندك دوام طويل. جهزي وجبة وسناكات ممكن تاخديها معك.</p>
+ <div class="note" id="mission">مهمتك: اختاري أشياء بتحبيها وبتناسب يومك. مش ضروري تختاري من كل مجموعة.</div>
+</section>
+
+<section>
+ <h2>🍓 مكتبة الاختيارات</h2>
+ <p style="color:#718075;font-size:14px">اختاري أكثر من صنف. اضغطي على الصنف لإضافته أو إزالته.</p>
+ <label>تصفية الأطعمة</label>
+ <select id="category">
+  <option value="all">كل الاختيارات</option>
+  <option value="protein">بروتين وألبان</option>
+  <option value="starch">خبز ونشويات</option>
+  <option value="vegetables">خضار</option>
+  <option value="fruit">فواكه</option>
+  <option value="snacks">تسالي وسناكات</option>
+  <option value="pastry">معجنات وسندويشات</option>
+  <option value="drinks">مشروبات</option>
+ </select>
+ <div class="foods" id="foods" style="margin-top:12px"></div>
+ <p id="count" style="text-align:center;color:#718075">اختياراتك: 0</p>
+ <button class="primary" id="finish">أنهي التحدي</button>
+ <button class="secondary" id="clear">امسحي الاختيارات</button>
+</section>
+
+<section id="result">
+ <h2>🌷 خلينا نحكي عن اختياراتك</h2>
+ <p id="chosen"></p>
+ <p id="question" class="note"></p>
+ <label>ملاحظات الأخصائية</label>
+ <textarea id="notes" placeholder="اكتبي ملاحظاتك خلال الجلسة..." style="width:100%;height:90px;margin-top:9px;border:1px solid #dce7dc;border-radius:12px;padding:12px;font:inherit"></textarea>
+ <button class="secondary" onclick="window.print()">طباعة ملخص الجلسة</button>
+</section>
+</main>
+
+<footer>© MNT Clinic · All Rights Reserved</footer>
+
+<script>
+const library=[
+["بيض مسلوق","🥚","protein"],["أومليت","🍳","protein"],
+["دجاج مشوي","🍗","protein"],["تونة","🐟","protein"],
+["لبنة","🥣","protein"],["جبنة","🧀","protein"],
+["حمص","🫘","protein"],["لبن","🥛","protein"],
+["خبز عربي","🫓","starch"],["توست","🍞","starch"],
+["شوفان","🥣","starch"],["بطاطا","🥔","starch"],
+["أرز","🍚","starch"],["معكرونة","🍝","starch"],
+["خيار","🥒","vegetables"],["بندورة","🍅","vegetables"],
+["جزر","🥕","vegetables"],["خس","🥬","vegetables"],
+["تفاح","🍎","fruit"],["موز","🍌","fruit"],
+["فراولة","🍓","fruit"],["عنب","🍇","fruit"],
+["إندومي","🍜","snacks"],["شبسات","🥔","snacks"],
+["بزر دوار الشمس","🌻","snacks"],["بزر قرع","🎃","snacks"],
+["فشار","🍿","snacks"],["مكسرات","🥜","snacks"],
+["بسكويت","🍪","snacks"],["شوكولاتة","🍫","snacks"],
+["ويفر","🍫","snacks"],["توست جبنة","🥪","pastry"],
+["توست زعتر","🫓","pastry"],["منقوشة","🥙","pastry"],
+["كرواسون","🥐","pastry"],["فطيرة جبنة","🥟","pastry"],
+["فطيرة سبانخ","🥟","pastry"],["بيتزا صغيرة","🍕","pastry"],
+["عصير علبة","🧃","drinks"],["عصير طبيعي","🍊","drinks"],
+["مشروب غازي","🥤","drinks"],["ماء","💧","drinks"],
+["حليب منكّه","🥛","drinks"]
+];
+
+const scenes={
+school:{title:"🎒 يوم المدرسة",desc:"عندك دوام طويل وبدك تجهزي وجبة وسناكات تاخديها معك.",mission:"اختاري وجبة وسناك أو أكثر. فكري بسهولة الحمل وبالأشياء اللي بتحبيها.",question:"شو اللي خلاك تختاري هاي الأصناف؟ وهل بتكفيك خلال يوم المدرسة؟"},
+trip:{title:"🧺 رحلة مع الصديقات",desc:"طالعة برحلة، والأكل لازم يكون سهل الحمل ومناسب للمشاركة.",mission:"جهزي شنطة الرحلة. فكري بالأشياء اللي ما تحتاج تسخين أو تحضير.",question:"أي صنف اخترتيه للمشاركة؟ وأي صنف اخترتيه إلك؟"},
+quick:{title:"⏰ صباح مستعجل",desc:"صحيتِ متأخرة وعندك خمس دقائق قبل ما تطلعي.",mission:"اختاري أشياء ممكن تجهيزها بسرعة أو تكون جاهزة من البيت.",question:"هل اختيارك يحتاج تحضيرا؟ شو البديل لو ما كان متوفرا؟"},
+canteen:{title:"🏫 مقصف المدرسة",desc:"نزلتي المقصف ووجدتِ أطعمة ومشروبات متنوعة.",mission:"اختاري من الموجود في المقصف. اختاري حسب رغبتك واحتياجك ومصروفك.",question:"شو جذبك لاختيارك؟ الطعم، الجوع، السعر، أو اختيار الصديقات؟"}
+};
+
+let current="school";
+let selected=[];
+
+function renderFoods(){
+ const cat=document.getElementById("category").value;
+ const list=library.filter(x=>cat==="all"||x[2]===cat);
+ document.getElementById("foods").innerHTML=list.map(x=>
+ `<button class="food ${selected.includes(x[0])?"active":""}" data-name="${x[0]}"><span>${x[1]}</span>${x[0]}</button>`
+ ).join("");
+ document.querySelectorAll(".food").forEach(b=>b.onclick=()=>{
+  const n=b.dataset.name;
+  selected=selected.includes(n)?selected.filter(x=>x!==n):[...selected,n];
+  renderFoods();
+ });
+ document.getElementById("count").textContent="اختياراتك: "+selected.length;
+}
+function setScene(name){
+ current=name;
+ const s=scenes[name];
+ document.getElementById("sceneTitle").textContent=s.title;
+ document.getElementById("sceneDesc").textContent=s.desc;
+ document.getElementById("mission").textContent=s.mission;
+ document.querySelectorAll(".scenario").forEach(b=>b.classList.toggle("active",b.dataset.scene===name));
+ document.getElementById("result").style.display="none";
+}
+document.querySelectorAll(".scenario").forEach(b=>b.onclick=()=>setScene(b.dataset.scene));
+document.getElementById("category").onchange=renderFoods;
+document.getElementById("style").onchange=e=>{
+ document.body.className=e.target.value==="playful"?"playful":e.target.value==="modern"?"modern":"";
+};
+document.getElementById("age").onchange=()=>{};
+document.getElementById("clear").onclick=()=>{selected=[];renderFoods();document.getElementById("result").style.display="none";};
+document.getElementById("finish").onclick=()=>{
+ if(!selected.length){alert("اختاري صنفا واحدا على الأقل أولا");return;}
+ document.getElementById("chosen").textContent="اختياراتك: "+selected.join("، ");
+ document.getElementById("question").textContent=scenes[current].question;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+};
+renderFoods();
+</script>
+</body>
+</html>
